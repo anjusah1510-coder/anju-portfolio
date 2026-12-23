@@ -1,818 +1,1089 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anju Kumari | DevOps Engineer & Services</title>
-    <meta name="description" content="Anju Kumari's DevOps portfolio, cloud infrastructure, CI/CD automation and DevOps services.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Anju Kumari | DevOps Engineer & Trainer</title>
+<meta name="description" content="Anju Kumari - DevOps Engineer with 4+ years of experience in AWS, Azure, Linux, Git, Docker and Jenkins. DevOps training and communication classes.">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        html {
-            scroll-behavior: smooth;
-        }
+<style>
+:root {
+    --bg: #080d19;
+    --panel: #111a2b;
+    --panel2: #152239;
+    --text: #f4f7fb;
+    --muted: #9aa9bd;
+    --mint: #5eead4;
+    --purple: #b9a5ff;
+    --border: rgba(255,255,255,.10);
+}
 
-        body {
-            font-family: "Segoe UI", Arial, sans-serif;
-            background: #0b1120;
-            color: #e2e8f0;
-            line-height: 1.7;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+}
 
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: auto;
-        }
+a {
+    text-decoration: none;
+    color: inherit;
+}
 
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: #0f172a;
-            border-bottom: 1px solid #263449;
-        }
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            min-height: 75px;
-        }
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,13,25,.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
 
-        .logo {
-            font-size: 25px;
-            font-weight: 800;
-            color: #38bdf8;
-        }
+.navbar {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 
-        .nav-links {
-            display: flex;
-            gap: 24px;
-            align-items: center;
-        }
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
 
-        .nav-links a {
-            font-size: 15px;
-            transition: 0.3s;
-        }
+.logo span {
+    color: var(--mint);
+}
 
-        .nav-links a:hover {
-            color: #38bdf8;
-        }
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
 
-        .menu-toggle {
-            display: none;
-            background: transparent;
-            border: 1px solid #475569;
-            color: white;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-size: 22px;
-            cursor: pointer;
-        }
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: .3s;
+}
 
-        .hero {
-            min-height: 80vh;
-            display: flex;
-            align-items: center;
-            background:
-                radial-gradient(circle at 80% 25%, #164e63 0%, transparent 35%),
-                radial-gradient(circle at 10% 80%, #1e1b4b 0%, transparent 35%),
-                #0b1120;
-            padding: 90px 0;
-        }
+.nav-links a:hover {
+    color: var(--mint);
+}
 
-        .hero-layout {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            align-items: center;
-            gap: 50px;
-        }
+.menu-btn {
+    display: none;
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
 
-        .eyebrow {
-            display: inline-block;
-            color: #67e8f9;
-            background: #123043;
-            border: 1px solid #155e75;
-            padding: 7px 16px;
-            border-radius: 30px;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 90px 0;
+    background:
+        radial-gradient(circle at 85% 25%, rgba(94,234,212,.12), transparent 30%),
+        radial-gradient(circle at 15% 80%, rgba(185,165,255,.10), transparent 30%);
+}
 
-        h1 {
-            font-size: clamp(42px, 6vw, 76px);
-            line-height: 1.15;
-            margin-bottom: 15px;
-        }
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr .8fr;
+    gap: 60px;
+    align-items: center;
+}
 
-        .gradient {
-            background: linear-gradient(90deg, #38bdf8, #a78bfa);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
+.tag {
+    display: inline-block;
+    padding: 7px 14px;
+    color: var(--mint);
+    background: rgba(94,234,212,.09);
+    border: 1px solid rgba(94,234,212,.2);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
 
-        .hero h2 {
-            font-size: clamp(22px, 3vw, 32px);
-            color: #cbd5e1;
-            margin-bottom: 15px;
-        }
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.12;
+    margin: 25px 0;
+    letter-spacing: -2px;
+}
 
-        .hero p, .section-desc {
-            color: #94a3b8;
-            font-size: 17px;
-        }
+.hero h1 span {
+    color: var(--mint);
+}
 
-        .buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 28px;
-        }
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    font-size: 17px;
+}
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 12px 23px;
-            border-radius: 9px;
-            font-weight: 600;
-            transition: transform 0.25s, background 0.25s;
-            border: 1px solid #38bdf8;
-            cursor: pointer;
-        }
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
 
-        .btn:hover {
-            transform: translateY(-3px);
-        }
+.btn {
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-block;
+    transition: .3s;
+}
 
-        .btn-primary {
-            background: #38bdf8;
-            color: #082032;
-        }
+.btn-primary {
+    background: var(--mint);
+    color: #07131b;
+}
 
-        .btn-outline {
-            background: transparent;
-            color: #7dd3fc;
-        }
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(94,234,212,.2);
+}
 
-        .profile-panel {
-            background: linear-gradient(145deg, #17243b, #111827);
-            border: 1px solid #334155;
-            border-radius: 24px;
-            padding: 35px;
-            text-align: center;
-            box-shadow: 0 15px 50px #0004;
-        }
+.btn-outline {
+    border: 1px solid var(--border);
+    color: white;
+}
 
-        .avatar {
-            width: 125px;
-            height: 125px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 22px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #38bdf8, #8b5cf6);
-            font-size: 48px;
-            font-weight: bold;
-            color: white;
-            border: 5px solid #334155;
-        }
+.btn-outline:hover {
+    border-color: var(--mint);
+    color: var(--mint);
+}
 
-        .profile-panel h3 {
-            font-size: 25px;
-        }
+.hero-card {
+    padding: 35px;
+    background: linear-gradient(145deg, #17253a, #101827);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 25px 70px rgba(0,0,0,.25);
+}
 
-        .profile-panel p {
-            font-size: 15px;
-            margin-top: 5px;
-        }
+.hero-card .big {
+    font-size: 65px;
+    font-weight: 800;
+    color: var(--mint);
+    font-family: 'Manrope', sans-serif;
+}
 
-        section {
-            padding: 75px 0;
-            scroll-margin-top: 75px;
-        }
+.hero-card h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
 
-        .alternate {
-            background: #101a2c;
-        }
+.hero-card p {
+    font-size: 14px;
+}
 
-        .section-title {
-            text-align: center;
-            font-size: clamp(30px, 4vw, 42px);
-            margin-bottom: 10px;
-        }
+.hero-card .mini-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 25px;
+}
 
-        .section-desc {
-            text-align: center;
-            max-width: 760px;
-            margin: 0 auto 38px;
-        }
+.mini-skills span,
+.skill-pill {
+    padding: 7px 12px;
+    border-radius: 7px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: #cbd5e1;
+}
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-        }
+section {
+    padding: 90px 0;
+}
 
-        .card {
-            background: #152137;
-            border: 1px solid #29374d;
-            padding: 27px;
-            border-radius: 16px;
-            transition: transform 0.25s, border-color 0.25s;
-        }
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
 
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: #38bdf8;
-        }
+.section-tag {
+    color: var(--mint);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
 
-        .card h3 {
-            font-size: 21px;
-            color: #f1f5f9;
-            margin-bottom: 10px;
-        }
+.section-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(30px, 5vw, 43px);
+    margin: 12px 0;
+}
 
-        .card p, .card li {
-            color: #aabbd0;
-            font-size: 15px;
-        }
+.section-heading p {
+    color: var(--muted);
+}
 
-        .card ul {
-            padding-left: 20px;
-            margin-top: 12px;
-        }
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
 
-        .card-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: #12354b;
-            color: #7dd3fc;
-            border-radius: 12px;
-            width: 52px;
-            height: 52px;
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 17px;
-        }
+.about-card,
+.service-card,
+.training-card,
+.experience-company,
+.contact-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+}
 
-        .about-box {
-            max-width: 900px;
-            margin: auto;
-            padding: 30px;
-            background: #152137;
-            border: 1px solid #29374d;
-            border-radius: 16px;
-            color: #cbd5e1;
-        }
+.about-card p {
+    color: var(--muted);
+    margin-top: 12px;
+}
 
-        .about-box p + p {
-            margin-top: 15px;
-        }
+.about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
 
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 14px;
-            max-width: 950px;
-            margin: auto;
-        }
+.highlight {
+    padding: 22px;
+    background: var(--panel2);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
 
-        .tag {
-            padding: 10px 19px;
-            border-radius: 25px;
-            border: 1px solid #334155;
-            background: #17243b;
-            color: #bae6fd;
-            font-weight: 500;
-        }
+.highlight h3 {
+    color: var(--mint);
+    font-size: 25px;
+}
 
-        .project-label {
-            display: inline-block;
-            color: #c4b5fd;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
+.highlight p {
+    font-size: 13px;
+    color: var(--muted);
+}
 
-        .contact-box {
-            text-align: center;
-            background: linear-gradient(135deg, #152c46, #221d40);
-            border: 1px solid #334155;
-            border-radius: 20px;
-            padding: 45px 25px;
-        }
+.skills-wrap {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
 
-        .contact-box .buttons {
-            justify-content: center;
-        }
+.skill-pill {
+    padding: 11px 18px;
+    font-size: 14px;
+}
 
-        .contact-email {
-            color: #7dd3fc;
-            overflow-wrap: anywhere;
-        }
+.skill-pill:hover {
+    border-color: var(--mint);
+    color: var(--mint);
+}
 
-        footer {
-            text-align: center;
-            padding: 24px 15px;
-            border-top: 1px solid #29374d;
-            color: #94a3b8;
-            font-size: 14px;
-        }
+.services-grid,
+.training-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
 
-        @media (max-width: 900px) {
-            .cards {
-                grid-template-columns: repeat(2, 1fr);
-            }
+.service-card,
+.training-card {
+    transition: .3s;
+}
 
-            .hero-layout {
-                grid-template-columns: 1fr 0.8fr;
-                gap: 25px;
-            }
+.service-card:hover,
+.training-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(94,234,212,.4);
+}
 
-            .nav-links {
-                gap: 13px;
-            }
-        }
+.card-icon {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(94,234,212,.1);
+    color: var(--mint);
+    font-size: 23px;
+    margin-bottom: 20px;
+}
 
-        @media (max-width: 720px) {
-            .menu-toggle {
-                display: block;
-            }
+.service-card h3,
+.training-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
 
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 75px;
-                left: 0;
-                width: 100%;
-                background: #0f172a;
-                padding: 20px 5%;
-                flex-direction: column;
-                align-items: flex-start;
-                border-bottom: 1px solid #334155;
-            }
+.service-card p,
+.training-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
 
-            .nav-links.open {
-                display: flex;
-            }
+.service-card ul,
+.training-card ul {
+    margin: 15px 0 0 18px;
+    color: #cbd5e1;
+    font-size: 13px;
+}
 
-            .hero-layout, .cards {
-                grid-template-columns: 1fr;
-            }
+.service-card li,
+.training-card li {
+    margin-bottom: 7px;
+}
 
-            .hero {
-                padding: 60px 0;
-            }
+.experience-section {
+    background: #0b1220;
+}
 
-            section {
-                padding: 50px 0;
-            }
+.experience-company {
+    max-width: 950px;
+    margin: auto;
+    padding: 32px;
+}
 
-            .profile-panel {
-                padding: 25px;
-            }
-        }
-    </style>
+.company-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.company-logo {
+    width: 65px;
+    height: 65px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: white;
+}
+
+.company-header h3 {
+    font-size: 23px;
+}
+
+.company-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.company-header a {
+    color: var(--mint);
+    font-size: 13px;
+}
+
+.experience-item {
+    position: relative;
+    margin: 30px 0 0 10px;
+    padding: 0 0 30px 28px;
+    border-left: 2px solid #334155;
+}
+
+.experience-item:last-child {
+    padding-bottom: 0;
+}
+
+.experience-dot {
+    position: absolute;
+    left: -7px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 12px rgba(94,234,212,.5);
+}
+
+.experience-item h3 {
+    font-size: 20px;
+}
+
+.experience-duration {
+    color: var(--mint);
+    font-size: 13px;
+    margin: 5px 0 15px;
+}
+
+.experience-item > p:not(.experience-duration) {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.experience-item ul {
+    margin: 15px 0 0 20px;
+}
+
+.experience-item li {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.experience-skills {
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 10px;
+    background: var(--panel2);
+    color: var(--mint);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.training-card .number {
+    color: var(--purple);
+    font-weight: 800;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.communication {
+    background:
+        radial-gradient(circle at 90% 10%, rgba(185,165,255,.1), transparent 30%),
+        #0b1220;
+}
+
+.communication-box {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px;
+    text-align: center;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+}
+
+.communication-box p {
+    color: var(--muted);
+    margin: 15px 0 25px;
+}
+
+.communication-topics {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.communication-topics span {
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: var(--panel2);
+    color: var(--purple);
+    font-size: 13px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.contact-card h3 {
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.contact-card p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.contact-links {
+    display: grid;
+    gap: 12px;
+}
+
+.contact-links a {
+    padding: 14px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--mint);
+    overflow-wrap: anywhere;
+    transition: .3s;
+}
+
+.contact-links a:hover {
+    border-color: var(--mint);
+}
+
+footer {
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media(max-width: 850px) {
+    .hero-grid,
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services-grid,
+    .training-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero {
+        min-height: auto;
+    }
+}
+
+@media(max-width: 650px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #101827;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .services-grid,
+    .training-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    .experience-company {
+        padding: 20px 15px;
+    }
+
+    .experience-item {
+        padding-left: 20px;
+    }
+
+    .company-logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .communication-box {
+        padding: 25px 18px;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <nav class="container">
-        <a href="#home" class="logo">Anju | DevOps</a>
+    <div class="container navbar">
+        <a href="#home" class="logo">Anju<span>.</span></a>
 
-        <button class="menu-toggle"
-                aria-label="Toggle navigation"
-                aria-expanded="false"
-                aria-controls="navLinks"
-                id="menuToggle">
-            ☰
-        </button>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
 
-        <div class="nav-links" id="navLinks">
+        <nav class="nav-links" id="navLinks">
             <a href="#home">Home</a>
             <a href="#about">About</a>
-            <a href="#services">Services</a>
             <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#services">Services</a>
+            <a href="#training">Training</a>
             <a href="#contact">Contact</a>
-        </div>
-    </nav>
+        </nav>
+    </div>
 </header>
 
 <main>
 
-    <!-- HOME SECTION -->
-    <section class="hero" id="home">
-        <div class="container hero-layout">
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container hero-grid">
+        <div>
+            <span class="tag">DEVOPS ENGINEER · TRAINER</span>
 
-            <div>
-                <span class="eyebrow">
-                    DevOps & Cloud Portfolio
-                </span>
+            <h1>
+                Technology skills.<br>
+                <span>Confidence</span> that moves you forward.
+            </h1>
 
-                <h1>Hi, I'm <span class="gradient">Anju Kumari</span></h1>
+            <p>
+                Hi, I'm Anju Kumari. A DevOps Engineer with 4+ years of
+                professional experience, working with cloud infrastructure,
+                automation, containerization and CI/CD practices.
+                I also aim to help aspiring professionals build practical
+                technical skills and communication confidence.
+            </p>
 
-                <h2>DevOps Engineer</h2>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">Explore Services</a>
+                <a href="#contact" class="btn btn-outline">Let's Connect</a>
+            </div>
+        </div>
 
+        <div class="hero-card">
+            <div class="big">4+</div>
+            <h3>Years of Experience</h3>
+            <p>
+                Professional experience in DevOps engineering,
+                cloud infrastructure and deployment automation.
+            </p>
+
+            <div class="mini-skills">
+                <span>AWS</span>
+                <span>Azure</span>
+                <span>Linux</span>
+                <span>Git</span>
+                <span>Docker</span>
+                <span>Jenkins</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">ABOUT ME</span>
+            <h2>Building technology. Sharing knowledge.</h2>
+            <p>Practical engineering experience with a focus on continuous learning.</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>Hello, I'm Anju Kumari</h3>
                 <p>
-                    Passionate about cloud infrastructure,
-                    CI/CD automation, containerization and
-                    infrastructure as code. Focused on building
-                    reliable, scalable and automated deployment
+                    I am a DevOps Engineer with over four years of professional
+                    experience in cloud infrastructure, CI/CD pipelines,
+                    containerization, Linux administration and deployment
                     workflows.
                 </p>
+                <p>
+                    My professional focus is on building reliable infrastructure,
+                    simplifying deployment processes and supporting smooth
+                    application delivery.
+                </p>
+                <p>
+                    I am also interested in helping learners understand
+                    DevOps fundamentals and improve their professional
+                    communication skills through structured practice.
+                </p>
+            </div>
 
-                <div class="buttons">
-                    <a href="#services" class="btn btn-primary">
-                        Explore Services
-                    </a>
+            <div class="about-highlights">
+                <div class="highlight">
+                    <h3>4+</h3>
+                    <p>Years of professional experience</p>
+                </div>
+                <div class="highlight">
+                    <h3>AWS</h3>
+                    <p>Cloud platform experience</p>
+                </div>
+                <div class="highlight">
+                    <h3>CI/CD</h3>
+                    <p>Build and deployment automation</p>
+                </div>
+                <div class="highlight">
+                    <h3>Learning</h3>
+                    <p>Knowledge sharing and growth</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-                    <a href="#contact" class="btn btn-outline">
-                        Contact Me
+<!-- SKILLS -->
+<section id="skills">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">TECHNICAL EXPERTISE</span>
+            <h2>Skills & Technologies</h2>
+            <p>Core technologies and tools used in DevOps and cloud engineering.</p>
+        </div>
+
+        <div class="skills-wrap">
+            <span class="skill-pill">AWS</span>
+            <span class="skill-pill">Microsoft Azure</span>
+            <span class="skill-pill">Linux</span>
+            <span class="skill-pill">Git</span>
+            <span class="skill-pill">GitHub</span>
+            <span class="skill-pill">Docker</span>
+            <span class="skill-pill">Jenkins</span>
+            <span class="skill-pill">Azure DevOps</span>
+            <span class="skill-pill">GitHub Actions</span>
+            <span class="skill-pill">Terraform</span>
+            <span class="skill-pill">Ansible</span>
+            <span class="skill-pill">Kubernetes</span>
+            <span class="skill-pill">Amazon EKS</span>
+            <span class="skill-pill">Azure AKS</span>
+            <span class="skill-pill">Helm</span>
+            <span class="skill-pill">Argo CD</span>
+            <span class="skill-pill">SonarQube</span>
+            <span class="skill-pill">Trivy</span>
+            <span class="skill-pill">Prometheus</span>
+            <span class="skill-pill">Grafana</span>
+            <span class="skill-pill">CloudWatch</span>
+            <span class="skill-pill">Azure Monitor</span>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="experience-section">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">CAREER JOURNEY</span>
+            <h2>Professional Experience</h2>
+            <p>
+                Professional experience in cloud infrastructure,
+                CI/CD automation and production deployment.
+            </p>
+        </div>
+
+        <div class="experience-company">
+            <div class="company-header">
+                <img
+                    src="https://media.licdn.com/dms/image/v2/D560BAQFfWNiuKV_4CQ/company-logo_100_100/B56ZghKjPhHcAY-/0/1752903071147?e=1799884800&v=beta&t=Vo0Q_a63O4BBwMYmBWHtLGMeHl4Tu_l7xdwoawvgDg8"
+                    alt="Legalex Services LLP Logo"
+                    class="company-logo"
+                >
+
+                <div>
+                    <h3>Legalex Services LLP</h3>
+                    <p>Full-time · Delhi, India</p>
+                    <a href="https://www.linkedin.com/company/107868955/"
+                       target="_blank" rel="noopener noreferrer">
+                        View Company on LinkedIn ↗
                     </a>
                 </div>
             </div>
 
-            <div class="profile-panel">
-                <div class="avatar">AK</div>
-                <h3>Anju Kumari</h3>
-                <p>DevOps Engineer</p>
+            <!-- CURRENT ROLE -->
+            <div class="experience-item">
+                <div class="experience-dot"></div>
 
-                <div class="buttons" style="justify-content:center">
-                    <a href="https://www.linkedin.com/in/devopsanju/"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="btn btn-outline">
-                        LinkedIn
-                    </a>
+                <h3>DevOps Engineer</h3>
+                <p class="experience-duration">
+                    March 2024 – Present · Remote
+                </p>
 
-                    <a href="https://github.com/anjusah1510-coder"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="btn btn-outline">
-                        GitHub
-                    </a>
+                <p>
+                    Working as a DevOps Engineer, focusing on AWS and Azure
+                    cloud infrastructure, CI/CD automation, Infrastructure
+                    as Code (IaC), containerization, and production deployment.
+                </p>
+
+                <ul>
+                    <li>Managing AWS and Azure cloud infrastructure, including compute, storage, networking, IAM, and security configurations.</li>
+                    <li>Designing and maintaining CI/CD pipelines using Jenkins, GitHub Actions, and Azure DevOps.</li>
+                    <li>Automating infrastructure provisioning and configuration management using Terraform and Ansible.</li>
+                    <li>Containerizing applications using Docker and managing deployments on Kubernetes (EKS/AKS).</li>
+                    <li>Managing application deployments across development, staging, and production environments.</li>
+                    <li>Implementing Helm-based deployments and GitOps workflows using Argo CD.</li>
+                    <li>Integrating SonarQube and Trivy for code quality analysis and container security scanning.</li>
+                    <li>Monitoring infrastructure and applications using Prometheus, Grafana, CloudWatch, and Azure Monitor.</li>
+                    <li>Managing Linux servers, troubleshooting production issues, and supporting release engineering.</li>
+                    <li>Collaborating with development and QA teams to improve deployment reliability and operational efficiency.</li>
+                </ul>
+
+                <div class="experience-skills">
+                    AWS · Microsoft Azure · Jenkins · GitHub Actions ·
+                    Terraform · Ansible · Docker · Kubernetes · Helm ·
+                    Argo CD · SonarQube · Trivy · Prometheus · Grafana
                 </div>
             </div>
 
-        </div>
-    </section>
+            <!-- PREVIOUS ROLE -->
+            <div class="experience-item">
+                <div class="experience-dot"></div>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="alternate">
-        <div class="container">
-
-            <h2 class="section-title">
-                About <span class="gradient">Me</span>
-            </h2>
-
-            <p class="section-desc">
-                My focus on DevOps, automation and cloud technologies.
-            </p>
-
-            <div class="about-box">
-                <p>
-                    I am Anju Kumari, a DevOps professional
-                    interested in automating software delivery,
-                    managing cloud infrastructure and improving
-                    deployment workflows.
+                <h3>DevOps Engineer</h3>
+                <p class="experience-duration">
+                    December 2022 – February 2024 · On-site
                 </p>
 
                 <p>
-                    My areas of interest include CI/CD pipelines,
-                    Docker, Kubernetes, Terraform, Linux,
-                    monitoring and cloud-based application
-                    deployments.
+                    Worked on cloud infrastructure management, CI/CD
+                    automation, release engineering, and production deployment.
                 </p>
 
+                <ul>
+                    <li>Managing and maintaining Azure cloud infrastructure and DevOps services.</li>
+                    <li>Designing and implementing CI/CD pipelines using Azure DevOps.</li>
+                    <li>Automating build, release, and deployment processes.</li>
+                    <li>Managing application deployments across development, staging, and production environments.</li>
+                    <li>Working with Docker and Kubernetes for containerization and orchestration.</li>
+                    <li>Automating infrastructure provisioning using Terraform.</li>
+                    <li>Managing Linux servers, troubleshooting issues, and performing system administration.</li>
+                    <li>Implementing monitoring, logging, and deployment best practices.</li>
+                    <li>Collaborating with development and QA teams to improve release reliability and delivery efficiency.</li>
+                </ul>
+
+                <div class="experience-skills">
+                    Azure · AWS · Azure DevOps · CI/CD · Docker ·
+                    Kubernetes · Terraform · Linux · Cloud Infrastructure
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">WHAT I CAN HELP WITH</span>
+            <h2>Services</h2>
+            <p>Practical support for technology projects and professional development.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="card-icon">☁</div>
+                <h3>DevOps Project Support</h3>
+                <p>Support for common DevOps workflows and cloud environments.</p>
+                <ul>
+                    <li>AWS and Linux environment support</li>
+                    <li>Git and GitHub workflow assistance</li>
+                    <li>Docker containerization support</li>
+                    <li>Jenkins CI/CD pipeline assistance</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="card-icon">⌘</div>
+                <h3>DevOps Training</h3>
+                <p>Structured learning for beginners and aspiring DevOps professionals.</p>
+                <ul>
+                    <li>AWS and Linux fundamentals</li>
+                    <li>Git and GitHub</li>
+                    <li>Docker fundamentals</li>
+                    <li>Jenkins and CI/CD concepts</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="card-icon">✦</div>
+                <h3>Communication Classes</h3>
+                <p>Practice-based communication and workplace confidence sessions.</p>
+                <ul>
+                    <li>Spoken English practice</li>
+                    <li>Interview communication</li>
+                    <li>Workplace conversations</li>
+                    <li>Presentation confidence</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TRAINING -->
+<section id="training">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">LEARN STEP BY STEP</span>
+            <h2>Practical DevOps Learning Path</h2>
+            <p>A suggested roadmap to build a foundation in DevOps technologies.</p>
+        </div>
+
+        <div class="training-grid">
+            <div class="training-card">
+                <div class="number">01 / FOUNDATION</div>
+                <h3>Linux & AWS</h3>
+                <p>Understand Linux commands, server basics and cloud fundamentals.</p>
+                <ul>
+                    <li>Linux commands</li>
+                    <li>EC2 and cloud basics</li>
+                    <li>Basic networking concepts</li>
+                </ul>
+            </div>
+
+            <div class="training-card">
+                <div class="number">02 / VERSION CONTROL</div>
+                <h3>Git & GitHub</h3>
+                <p>Learn source code management and collaboration workflows.</p>
+                <ul>
+                    <li>Git commands</li>
+                    <li>Branches and merges</li>
+                    <li>GitHub repositories</li>
+                </ul>
+            </div>
+
+            <div class="training-card">
+                <div class="number">03 / CONTAINERS</div>
+                <h3>Docker</h3>
+                <p>Understand application containerization and image management.</p>
+                <ul>
+                    <li>Docker images</li>
+                    <li>Containers</li>
+                    <li>Dockerfile fundamentals</li>
+                </ul>
+            </div>
+
+            <div class="training-card">
+                <div class="number">04 / AUTOMATION</div>
+                <h3>Jenkins & CI/CD</h3>
+                <p>Understand build, test and deployment pipeline concepts.</p>
+                <ul>
+                    <li>Jenkins setup</li>
+                    <li>Pipeline fundamentals</li>
+                    <li>Build and deployment workflow</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="about-card" style="margin-top:25px;text-align:center;">
+            <h3>Learning format</h3>
+            <p>
+                Online one-to-one or small-group learning, guided practice
+                and doubt-clearing sessions. Schedule, availability and
+                fees can be discussed directly.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- COMMUNICATION -->
+<section id="communication" class="communication">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">COMMUNICATION & CONFIDENCE</span>
+            <h2>Speak with confidence. Grow professionally.</h2>
+        </div>
+
+        <div class="communication-box">
+            <h3>Communication Practice Sessions</h3>
+            <p>
+                Improve everyday spoken English and professional communication
+                through guided practice and real-life conversation exercises.
+            </p>
+
+            <div class="communication-topics">
+                <span>Spoken English</span>
+                <span>Interview Communication</span>
+                <span>Workplace Conversations</span>
+                <span>Presentation Skills</span>
+                <span>Confidence Building</span>
+            </div>
+
+            <a href="#contact" class="btn btn-primary">Enquire About Classes</a>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">LET'S CONNECT</span>
+            <h2>Have a project or learning goal?</h2>
+            <p>Reach out to discuss DevOps support, training or communication sessions.</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>Let's work together</h3>
                 <p>
-                    I am interested in connecting with recruiters,
-                    engineering teams and organizations working
-                    on DevOps and cloud infrastructure projects.
+                    Connect for professional networking, DevOps project
+                    discussions, learning enquiries and collaboration.
                 </p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- SERVICES SECTION -->
-    <section id="services">
-        <div class="container">
-
-            <h2 class="section-title">
-                DevOps <span class="gradient">Services</span>
-            </h2>
-
-            <p class="section-desc">
-                Areas of DevOps automation and cloud engineering.
-            </p>
-
-            <div class="cards">
-
-                <article class="card">
-                    <div class="card-icon">CI</div>
-                    <h3>CI/CD Automation</h3>
-                    <p>
-                        Automated build, test and deployment
-                        workflows using Jenkins and GitHub Actions.
-                    </p>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">CL</div>
-                    <h3>Cloud Infrastructure</h3>
-                    <p>
-                        Cloud resource provisioning, application
-                        hosting and infrastructure management.
-                    </p>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">DK</div>
-                    <h3>Docker Containerization</h3>
-                    <p>
-                        Docker image creation, container
-                        configuration and application packaging.
-                    </p>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">K8</div>
-                    <h3>Kubernetes Deployment</h3>
-                    <p>
-                        Application deployment using Kubernetes
-                        manifests, services and Helm charts.
-                    </p>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">TF</div>
-                    <h3>Infrastructure as Code</h3>
-                    <p>
-                        Infrastructure provisioning and reusable
-                        configurations using Terraform.
-                    </p>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">PM</div>
-                    <h3>Monitoring & Logging</h3>
-                    <p>
-                        Application and infrastructure visibility
-                        using Prometheus, Grafana and cloud monitoring.
-                    </p>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- SKILLS SECTION -->
-    <section id="skills" class="alternate">
-        <div class="container">
-
-            <h2 class="section-title">
-                Technical <span class="gradient">Skills</span>
-            </h2>
-
-            <p class="section-desc">
-                Cloud, automation and deployment technologies.
-            </p>
-
-            <div class="skill-tags">
-                <span class="tag">AWS</span>
-                <span class="tag">Azure</span>
-                <span class="tag">Docker</span>
-                <span class="tag">Kubernetes</span>
-                <span class="tag">Jenkins</span>
-                <span class="tag">GitHub Actions</span>
-                <span class="tag">Terraform</span>
-                <span class="tag">Ansible</span>
-                <span class="tag">Git</span>
-                <span class="tag">GitHub</span>
-                <span class="tag">Linux</span>
-                <span class="tag">Bash</span>
-                <span class="tag">Python</span>
-                <span class="tag">Helm</span>
-                <span class="tag">Prometheus</span>
-                <span class="tag">Grafana</span>
-                <span class="tag">SonarQube</span>
-                <span class="tag">Argo CD</span>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects">
-        <div class="container">
-
-            <h2 class="section-title">
-                DevOps <span class="gradient">Project Ideas</span>
-            </h2>
-
-            <p class="section-desc">
-                Example workflows for cloud and DevOps automation.
-            </p>
-
-            <div class="cards">
-
-                <article class="card">
-                    <span class="project-label">CI/CD Pipeline</span>
-                    <h3>Application Deployment Pipeline</h3>
-                    <p>
-                        Example pipeline for building, testing,
-                        containerizing and deploying an application.
-                    </p>
-                    <ul>
-                        <li>GitHub source repository</li>
-                        <li>Automated build and testing</li>
-                        <li>Docker image creation</li>
-                        <li>Kubernetes deployment</li>
-                    </ul>
-                </article>
-
-                <article class="card">
-                    <span class="project-label">Cloud Automation</span>
-                    <h3>AWS Infrastructure Automation</h3>
-                    <p>
-                        Example infrastructure workflow for
-                        provisioning AWS resources using Terraform.
-                    </p>
-                    <ul>
-                        <li>VPC and subnet creation</li>
-                        <li>EC2 provisioning</li>
-                        <li>Load balancer configuration</li>
-                        <li>Reusable Terraform modules</li>
-                    </ul>
-                </article>
-
-                <article class="card">
-                    <span class="project-label">Observability</span>
-                    <h3>Monitoring Dashboard</h3>
-                    <p>
-                        Example monitoring setup for tracking
-                        application and infrastructure health.
-                    </p>
-                    <ul>
-                        <li>Prometheus metrics</li>
-                        <li>Grafana dashboards</li>
-                        <li>CPU and memory monitoring</li>
-                        <li>Alerting configuration</li>
-                    </ul>
-                </article>
-
-            </div>
-
-            <div class="buttons" style="justify-content:center">
-                <a href="https://github.com/anjusah1510-coder"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-primary">
-                    Visit GitHub
+                <a href="mailto:anjukumari3937@gmail.com" class="btn btn-primary">
+                    Send an Email
                 </a>
             </div>
 
-        </div>
-    </section>
-
-    <!-- WHY CONNECT SECTION -->
-    <section class="alternate">
-        <div class="container">
-
-            <h2 class="section-title">
-                Why <span class="gradient">Connect?</span>
-            </h2>
-
-            <div class="cards" style="margin-top:35px">
-
-                <article class="card">
-                    <h3>DevOps Opportunities</h3>
-                    <p>
-                        Open to professional conversations about
-                        DevOps, cloud and platform engineering roles.
-                    </p>
-                </article>
-
-                <article class="card">
-                    <h3>Automation Focus</h3>
-                    <p>
-                        Interested in improving repeatable
-                        deployment processes and reducing manual work.
-                    </p>
-                </article>
-
-                <article class="card">
-                    <h3>Collaboration</h3>
-                    <p>
-                        Interested in connecting with developers,
-                        recruiters and cloud engineering teams.
-                    </p>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact">
-        <div class="container">
-
-            <div class="contact-box">
-
-                <h2 class="section-title">
-                    Let's <span class="gradient">Connect</span>
-                </h2>
-
-                <p class="section-desc">
-                    For DevOps opportunities, professional
-                    collaboration and project discussions.
-                </p>
-
-                <p>
-                    <a class="contact-email"
-                       href="mailto:anjukumari3937@gmail.com">
-                        anjukumari3937@gmail.com
+            <div class="contact-card">
+                <h3>Find me online</h3>
+                <div class="contact-links">
+                    <a href="mailto:anjukumari3937@gmail.com">
+                        ✉ anjukumari3937@gmail.com
                     </a>
-                </p>
-
-                <div class="buttons">
-
-                    <a href="mailto:anjukumari3937@gmail.com"
-                       class="btn btn-primary">
-                        Email Me
-                    </a>
-
                     <a href="https://www.linkedin.com/in/devopsanju/"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="btn btn-outline">
-                        LinkedIn
+                       target="_blank" rel="noopener noreferrer">
+                        ↗ LinkedIn Profile
                     </a>
-
                     <a href="https://github.com/anjusah1510-coder"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="btn btn-outline">
-                        GitHub
+                       target="_blank" rel="noopener noreferrer">
+                        ↗ GitHub Profile
                     </a>
-
                 </div>
-
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
 </main>
 
 <footer>
-    <p>
-        &copy; <span id="year"></span> Anju Kumari |
-        DevOps Engineer Portfolio
-    </p>
+    <div class="container">
+        © <span id="year"></span> Anju Kumari. Built with passion for technology and learning.
+    </div>
 </footer>
 
 <script>
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-    menuToggle.addEventListener("click", function () {
-        const isOpen = navLinks.classList.toggle("open");
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
 
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-        menuToggle.textContent = isOpen ? "✕" : "☰";
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
     });
+});
 
-    navLinks.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-            navLinks.classList.remove("open");
-            menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.textContent = "☰";
-        });
-    });
-
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
