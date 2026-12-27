@@ -4,585 +4,893 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1b">
-<title>CloudMantra | DevOps Freelancing & 1:1 Training</title>
-<meta name="description" content="CloudMantra offers DevOps consulting, cloud automation, AWS, Azure, Kubernetes, CI/CD projects and one-to-one DevOps training with Anju Kumari.">
+<title>CloudMantra | DevOps, Cloud & Mentorship</title>
+<meta name="description" content="CloudMantra by Anju Kumari. DevOps freelancing, cloud consulting, practical training and one-to-one mentorship.">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-  --bg:#080d1b;
-  --surface:#101a2e;
-  --surface2:#15223a;
-  --text:#f4f7ff;
-  --muted:#aab7cd;
-  --accent:#7c5cff;
-  --cyan:#25d9cf;
-  --border:rgba(255,255,255,.1);
+:root{
+ --bg:#080d1b;--surface:#111c30;--surface2:#172640;
+ --text:#f4f7ff;--muted:#aab8ce;--accent:#8065ff;
+ --cyan:#25d9cf;--border:rgba(255,255,255,.11);
+ --green:#16a36b;--danger:#e04e66;
 }
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{
-  font-family:Inter,Arial,sans-serif;
-  background:var(--bg);color:var(--text);
-  line-height:1.7;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
 a{text-decoration:none;color:inherit}
 button,input,textarea,select{font:inherit}
+button{cursor:pointer}
 .container{width:min(1160px,92%);margin:auto}
-header{
-  position:sticky;top:0;z-index:100;
-  background:rgba(8,13,27,.94);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--border);
-}
-.nav{
-  min-height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;
-}
-.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
+header{position:sticky;top:0;z-index:100;background:rgba(8,13,27,.96);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1px}
 .logo span{color:var(--cyan)}
-.nav-links{display:flex;gap:22px;align-items:center}
-.nav-links a{font-size:14px;color:var(--muted)}
-.nav-links a:hover{color:var(--cyan)}
-.menu-btn{
-  display:none;background:transparent;color:white;
-  border:1px solid var(--border);padding:8px 12px;
-  border-radius:9px;cursor:pointer;
-}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  gap:8px;padding:12px 20px;border-radius:10px;
-  font-weight:750;border:1px solid transparent;
-  cursor:pointer;transition:.2s;
-}
+.navlinks{display:flex;align-items:center;gap:20px}
+.navlinks a{font-size:13px;color:var(--muted)}
+.navlinks a:hover{color:var(--cyan)}
+.menu{display:none;background:var(--surface);border:1px solid var(--border);color:white;padding:9px 13px;border-radius:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 19px;border:0;border-radius:10px;font-weight:750;transition:.2s}
 .btn:hover{transform:translateY(-2px)}
-.primary{background:linear-gradient(120deg,var(--accent),#4d9dff);color:white}
-.secondary{border-color:var(--border);color:white;background:var(--surface)}
-.whatsapp{background:#168b58;color:white}
-section{padding:82px 0}
-.eyebrow{
-  color:var(--cyan);font-size:12px;font-weight:800;
-  letter-spacing:2px;text-transform:uppercase;margin-bottom:13px;
-}
-h1{font-size:clamp(38px,6vw,66px);line-height:1.1;letter-spacing:-2px}
-h2{font-size:clamp(28px,4vw,42px);line-height:1.2;margin-bottom:14px}
-h3{font-size:20px;margin-bottom:9px}
+.primary{background:linear-gradient(120deg,#8065ff,#438dff);color:white}
+.secondary{background:var(--surface2);border:1px solid var(--border);color:white}
+.green{background:#138a58;color:white}
+.red{background:var(--danger);color:white}
+.smallbtn{padding:8px 12px;font-size:12px}
+section{padding:78px 0}
+.hero{padding:100px 0;background:radial-gradient(ellipse at 85% 20%,rgba(128,101,255,.17),transparent 40%)}
+.heroGrid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--cyan);margin-bottom:14px}
+h1{font-size:clamp(39px,6vw,67px);line-height:1.1;letter-spacing:-2px}
+h1 span{color:var(--cyan)}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.2;margin-bottom:15px}
+h3{font-size:20px;margin-bottom:10px}
 p{color:var(--muted)}
-.hero{padding:100px 0 85px;overflow:hidden}
-.hero-grid{
-  display:grid;grid-template-columns:1.2fr .8fr;
-  align-items:center;gap:55px;
-}
-.hero h1 span{color:var(--cyan)}
-.hero-copy{font-size:17px;max-width:650px;margin:22px 0}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
-.hero-card{
-  padding:30px;border:1px solid var(--border);
-  border-radius:24px;background:
-  radial-gradient(circle at top right,rgba(124,92,255,.22),transparent 50%),
-  var(--surface);
-  box-shadow:0 20px 70px rgba(0,0,0,.25);
-}
-.profile{
-  width:100px;height:100px;border-radius:50%;
-  display:grid;place-items:center;font-size:35px;
-  background:linear-gradient(135deg,var(--accent),var(--cyan));
-  margin-bottom:18px;font-weight:900;
-}
-.tag-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
-.tag{
-  font-size:12px;padding:7px 11px;border-radius:30px;
-  background:var(--surface2);border:1px solid var(--border);
-  color:#dbe8ff;
-}
-.section-head{text-align:center;max-width:740px;margin:0 auto 42px}
-.section-head p{margin-top:12px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:17px;padding:25px;transition:.25s;
-}
-.card:hover{transform:translateY(-5px);border-color:rgba(37,217,207,.5)}
-.icon{font-size:29px;margin-bottom:15px}
+.heroText{font-size:17px;max-width:650px;margin:23px 0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:23px}
+.heroCard,.card,.formCard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:25px}
+.avatar{height:95px;width:95px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--cyan));font-size:32px;font-weight:900;margin-bottom:20px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tag{font-size:12px;background:var(--surface2);border:1px solid var(--border);padding:6px 11px;border-radius:30px;color:#dce8ff}
+.head{text-align:center;max-width:730px;margin:0 auto 40px}
+.head p{margin-top:12px}
+.grid2,.grid3{display:grid;gap:20px}
+.grid2{grid-template-columns:repeat(2,1fr)}
+.grid3{grid-template-columns:repeat(3,1fr)}
+.card{transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(37,217,207,.45)}
 .card p{font-size:14px}
-.card ul{padding-left:19px;color:var(--muted);font-size:14px;margin:15px 0}
-.card li{margin:5px 0}
-.card .btn{margin-top:12px}
-.split{
-  display:grid;grid-template-columns:1fr 1fr;gap:45px;
-  align-items:center;
-}
-.highlight{
-  border-left:3px solid var(--cyan);
-  padding:14px 18px;background:rgba(37,217,207,.06);
-  margin-top:20px;border-radius:0 10px 10px 0;
-}
-.steps{display:grid;gap:15px;margin-top:25px}
-.step{display:flex;gap:14px;align-items:flex-start}
-.step-number{
-  flex:0 0 36px;height:36px;border-radius:10px;
-  background:var(--surface2);display:grid;place-items:center;
-  color:var(--cyan);font-weight:900;
-}
-.course-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:25px}
-.course-item{
-  background:var(--surface2);border:1px solid var(--border);
-  border-radius:11px;padding:13px;font-size:14px;
-}
-.course-item span{color:var(--cyan);font-weight:800;margin-right:8px}
-.project-link{display:inline-block;color:var(--cyan);font-size:13px;margin-top:14px}
-.form-wrap{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:20px;padding:30px;
-}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.field{display:flex;flex-direction:column;gap:7px}
-.field.full{grid-column:1/-1}
-label{font-size:13px;color:#dce7fa}
-input,select,textarea{
-  width:100%;background:#0a1325;color:white;
-  border:1px solid var(--border);border-radius:9px;
-  padding:12px;outline:none;
-}
+.card ul{padding-left:19px;margin:12px 0;color:var(--muted);font-size:14px}
+.icon{font-size:29px;margin-bottom:13px}
+.darkSection{background:#0b1425}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.highlight{padding:16px;border-left:3px solid var(--cyan);background:rgba(37,217,207,.06);margin-top:20px;border-radius:0 10px 10px 0}
+.curriculum{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:25px}
+.curriculum div{background:var(--surface2);border:1px solid var(--border);padding:13px;border-radius:10px;font-size:14px}
+.curriculum b{color:var(--cyan);margin-right:9px}
+.step{display:flex;gap:14px;margin:17px 0}
+.stepNo{width:35px;height:35px;flex-shrink:0;display:grid;place-items:center;background:var(--surface2);border-radius:10px;color:var(--cyan);font-weight:bold}
+input,select,textarea{width:100%;padding:12px;background:#091326;border:1px solid #34435d;color:white;border-radius:9px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
-textarea{min-height:110px;resize:vertical}
-input[type="checkbox"]{width:auto}
-.faq-item{border-bottom:1px solid var(--border);padding:17px 0}
-.faq-question{
-  display:flex;justify-content:space-between;gap:15px;
-  cursor:pointer;font-weight:750;
-}
-.faq-answer{display:none;padding-top:12px;font-size:14px}
-.faq-item.active .faq-answer{display:block}
-.cta{
-  text-align:center;border-radius:23px;padding:55px 25px;
-  background:linear-gradient(125deg,rgba(124,92,255,.24),rgba(37,217,207,.12));
-  border:1px solid var(--border);
-}
-footer{padding:35px 0;border-top:1px solid var(--border)}
-.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer-links{display:flex;gap:17px;flex-wrap:wrap;color:var(--muted);font-size:13px}
-.small{font-size:12px;margin-top:13px}
-.whatsapp-float{
-  position:fixed;right:20px;bottom:20px;z-index:90;
-  border-radius:50px;padding:13px 18px;
-  background:#168b58;color:white;font-weight:800;
-  box-shadow:0 8px 30px rgba(0,0,0,.3);
-}
+textarea{min-height:105px;resize:vertical}
+label{display:block;font-size:13px;margin-bottom:6px;color:#dce7fa}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field.full{grid-column:1/-1}
+.formCard{padding:27px}
+.formCard .btn{width:100%;margin-top:8px}
+.status{font-size:13px;color:var(--cyan);margin:12px 0;overflow-wrap:anywhere}
+.muted{font-size:12px}
+.projectLink{color:var(--cyan);font-size:13px;display:inline-block;margin-top:12px}
+.cta{text-align:center;padding:55px 25px;border:1px solid var(--border);border-radius:22px;background:linear-gradient(125deg,rgba(128,101,255,.2),rgba(37,217,207,.1))}
+.faq{padding:17px 0;border-bottom:1px solid var(--border)}
+.faqQ{display:flex;justify-content:space-between;gap:12px;cursor:pointer;font-weight:750}
+.faqA{display:none;padding-top:12px;font-size:14px}
+.faq.active .faqA{display:block}
+footer{border-top:1px solid var(--border);padding:35px 0}
+.footerRow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footerLinks{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.whatsFloat{position:fixed;right:18px;bottom:18px;background:#168d5b;color:white;border-radius:40px;padding:13px 18px;font-weight:bold;z-index:90;box-shadow:0 5px 25px #0007}
+
+/* Video library */
+.videoControls{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}
+.videoControls input,.videoControls select{max-width:300px}
+.videoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.videoCard{background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden}
+.videoCard video{width:100%;aspect-ratio:16/9;background:#000;display:block}
+.videoCard img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#172640;display:block}
+.videoInfo{padding:16px}
+.videoInfo p{font-size:13px;margin:8px 0}
+.videoBadge{font-size:11px;color:var(--cyan);margin-right:9px}
+.empty{padding:30px;text-align:center;background:var(--surface);border-radius:13px;color:var(--muted)}
+
+/* Admin */
+.adminArea{display:none;min-height:70vh;padding:50px 0}
+.adminArea.active{display:block}
+.adminBox{max-width:850px;margin:auto}
+.adminActions{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.adminVideo{padding:15px 0;border-bottom:1px solid var(--border);display:flex;gap:15px;align-items:center;justify-content:space-between}
+.adminVideo p{font-size:12px}
+.adminButtons{display:flex;gap:6px;flex-wrap:wrap}
+.hidden{display:none!important}
+#playerModal{position:fixed;inset:0;background:#000e;z-index:300;display:none;align-items:center;justify-content:center;padding:20px}
+#playerModal.open{display:flex}
+.playerBox{width:min(850px,100%);background:var(--surface);padding:20px;border-radius:15px}
+.playerBox video{width:100%;max-height:65vh;background:black}
+.closePlayer{float:right}
 @media(max-width:850px){
-  .menu-btn{display:block}
-  .nav-links{
-    display:none;position:absolute;top:76px;left:0;right:0;
-    background:#0c1425;padding:22px;
-    flex-direction:column;align-items:stretch;
-    border-bottom:1px solid var(--border);
-  }
-  .nav-links.show{display:flex}
-  .hero-grid,.split{grid-template-columns:1fr}
-  .grid-3{grid-template-columns:repeat(2,1fr)}
+ .menu{display:block}
+ .navlinks{display:none;position:absolute;top:74px;left:0;right:0;background:#0b1425;padding:20px;flex-direction:column;align-items:stretch}
+ .navlinks.open{display:flex}
+ .heroGrid,.split{grid-template-columns:1fr}
+ .grid3,.videoGrid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:580px){
-  section{padding:60px 0}
-  .hero{padding:65px 0}
-  .grid-2,.grid-3,.course-list,.form-grid{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  .hero-card,.form-wrap{padding:22px}
-  .whatsapp-float{right:12px;bottom:12px}
+ section{padding:58px 0}
+ .hero{padding:65px 0}
+ .grid2,.grid3,.videoGrid,.curriculum,.formGrid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .heroCard,.formCard,.card{padding:20px}
+ .whatsFloat{right:10px;bottom:10px}
+ .adminVideo{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="container nav">
-    <a href="#home" class="logo">Cloud<span>Mantra.</span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#freelancing">Freelancing</a>
-      <a href="#training">Training</a>
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#booking">Book Session</a>
-      <a href="#contact" class="btn primary">Contact Me</a>
-    </nav>
-  </div>
+<header id="siteHeader">
+ <div class="container nav">
+  <a class="logo" href="#home">Cloud<span>Mantra.</span></a>
+  <button class="menu" id="menuButton">☰</button>
+  <nav class="navlinks" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#freelancing">Freelancing</a>
+   <a href="#training">Training</a>
+   <a href="#videos">Video Courses</a>
+   <a href="#projects">Projects</a>
+   <a href="#about">About</a>
+   <a href="#booking">Book Session</a>
+   <a href="#contact" class="btn primary">Contact</a>
+  </nav>
+ </div>
 </header>
 
-<main>
+<main id="publicSite">
 
 <section class="hero" id="home">
-  <div class="container hero-grid">
-    <div>
-      <div class="eyebrow">DEVOPS • CLOUD • FREELANCING • MENTORSHIP</div>
-      <h1>Build Your Cloud Career.<br><span>Automate Your Business.</span></h1>
-      <p class="hero-copy">
-        Welcome to CloudMantra. I help businesses with DevOps, cloud
-        infrastructure and automation. I also help aspiring engineers
-        learn practical DevOps through personalized one-to-one sessions.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href="#freelancing">Hire Me for a Project ↗</a>
-        <a class="btn secondary" href="#booking">Book 1:1 Session</a>
-      </div>
-      <div class="tag-list">
-        <span class="tag">AWS</span><span class="tag">Azure</span>
-        <span class="tag">Docker</span><span class="tag">Kubernetes</span>
-        <span class="tag">Terraform</span><span class="tag">CI/CD</span>
-      </div>
-    </div>
-
-    <div class="hero-card">
-      <div class="profile">AK</div>
-      <div class="eyebrow">YOUR DEVOPS MENTOR</div>
-      <h2>Anju Kumari</h2>
-      <p>DevOps Engineer | Cloud & Automation | Technical Mentor</p>
-      <div class="tag-list">
-        <span class="tag">4+ Years Experience</span>
-        <span class="tag">Practical Learning</span>
-        <span class="tag">One-to-One Sessions</span>
-      </div>
-      <div class="highlight">
-        <strong>Learn. Build. Deploy.</strong>
-        <p>Real-world skills, guided practice and project-based learning.</p>
-      </div>
-    </div>
+ <div class="container heroGrid">
+  <div>
+   <div class="eyebrow">DEVOPS • CLOUD • FREELANCING • MENTORSHIP</div>
+   <h1>Learn. Build.<br><span>Deploy.</span></h1>
+   <p class="heroText">Welcome to CloudMantra. I help businesses with cloud infrastructure, DevOps automation and deployment workflows. I also teach aspiring engineers through practical lessons and personalized one-to-one sessions.</p>
+   <div class="actions">
+    <a class="btn primary" href="#freelancing">Hire Me for a Project ↗</a>
+    <a class="btn secondary" href="#booking">Book 1:1 Session</a>
+   </div>
+   <div class="tags">
+    <span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">CI/CD</span>
+   </div>
   </div>
+  <div class="heroCard">
+   <div class="avatar">AK</div>
+   <div class="eyebrow">YOUR DEVOPS MENTOR</div>
+   <h2>Anju Kumari</h2>
+   <p>DevOps Engineer | Cloud & Automation | Technical Mentor</p>
+   <div class="tags"><span class="tag">4+ Years Experience</span><span class="tag">Practical Learning</span><span class="tag">One-to-One Sessions</span></div>
+   <div class="highlight"><strong>Learn. Build. Deploy.</strong><p>Practical cloud skills, guided labs and project-based learning.</p></div>
+  </div>
+ </div>
 </section>
 
 <section id="freelancing">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">FOR BUSINESSES & STARTUPS</div>
-      <h2>DevOps Freelancing Services</h2>
-      <p>Need help with cloud infrastructure, deployments or automation?
-        Let's discuss your project requirements.</p>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <div class="icon">☁️</div>
-        <h3>AWS & Azure Cloud</h3>
-        <p>Cloud infrastructure setup and configuration support.</p>
-        <ul><li>EC2, VPC, S3, IAM</li><li>Azure infrastructure</li><li>Networking and access setup</li></ul>
-      </div>
-      <div class="card">
-        <div class="icon">🔄</div>
-        <h3>CI/CD Pipeline</h3>
-        <p>Automate application build, test and deployment workflows.</p>
-        <ul><li>Jenkins</li><li>GitHub Actions</li><li>Azure DevOps</li></ul>
-      </div>
-      <div class="card">
-        <div class="icon">🐳</div>
-        <h3>Docker & Kubernetes</h3>
-        <p>Containerization and Kubernetes deployment assistance.</p>
-        <ul><li>Docker and Docker Compose</li><li>Kubernetes</li><li>EKS / AKS</li></ul>
-      </div>
-      <div class="card">
-        <div class="icon">🏗️</div>
-        <h3>Infrastructure as Code</h3>
-        <p>Automate infrastructure provisioning and configuration.</p>
-        <ul><li>Terraform</li><li>Ansible</li><li>Reusable infrastructure code</li></ul>
-      </div>
-      <div class="card">
-        <div class="icon">🛡️</div>
-        <h3>DevSecOps Integration</h3>
-        <p>Integrate security checks into development workflows.</p>
-        <ul><li>SonarQube</li><li>Trivy scanning</li><li>Pipeline security practices</li></ul>
-      </div>
-      <div class="card">
-        <div class="icon">📊</div>
-        <h3>Monitoring & Support</h3>
-        <p>Monitoring and troubleshooting assistance.</p>
-        <ul><li>Prometheus and Grafana</li><li>CloudWatch</li><li>Deployment troubleshooting</li></ul>
-      </div>
-    </div>
-    <div class="actions" style="justify-content:center;margin-top:30px">
-      <a class="btn primary" href="#contact">Discuss Your Project ↗</a>
-    </div>
+ <div class="container">
+  <div class="head"><div class="eyebrow">FOR BUSINESSES & STARTUPS</div><h2>DevOps Freelancing Services</h2><p>Need help with cloud infrastructure, automation or deployments? Let's discuss your project.</p></div>
+  <div class="grid3">
+   <article class="card"><div class="icon">☁️</div><h3>AWS & Azure Cloud</h3><p>Cloud infrastructure setup and configuration assistance.</p><ul><li>EC2, VPC, S3, IAM</li><li>Azure infrastructure</li><li>Networking and access setup</li></ul></article>
+   <article class="card"><div class="icon">🔄</div><h3>CI/CD Pipelines</h3><p>Automate application build, testing and deployments.</p><ul><li>Jenkins</li><li>GitHub Actions</li><li>Azure DevOps</li></ul></article>
+   <article class="card"><div class="icon">🐳</div><h3>Docker & Kubernetes</h3><p>Containerization and orchestration support.</p><ul><li>Docker and Compose</li><li>Kubernetes</li><li>EKS / AKS</li></ul></article>
+   <article class="card"><div class="icon">🏗️</div><h3>Infrastructure as Code</h3><p>Infrastructure provisioning and configuration automation.</p><ul><li>Terraform</li><li>Ansible</li><li>Reusable configurations</li></ul></article>
+   <article class="card"><div class="icon">🛡️</div><h3>DevSecOps</h3><p>Integrate security checks into development workflows.</p><ul><li>SonarQube</li><li>Trivy</li><li>Pipeline security</li></ul></article>
+   <article class="card"><div class="icon">📊</div><h3>Monitoring & Support</h3><p>Monitoring and deployment troubleshooting assistance.</p><ul><li>Prometheus / Grafana</li><li>CloudWatch</li><li>Production support</li></ul></article>
   </div>
+  <div class="actions" style="justify-content:center"><a href="#contact" class="btn primary">Discuss Your Project ↗</a></div>
+ </div>
 </section>
 
-<section id="training" style="background:#0b1222">
-  <div class="container split">
-    <div>
-      <div class="eyebrow">FOR STUDENTS & WORKING PROFESSIONALS</div>
-      <h2>Learn DevOps with Personal Mentorship</h2>
-      <p>Learn concepts step by step with practical demonstrations,
-        hands-on labs, doubt clearing and interview preparation.</p>
-      <div class="highlight">
-        <strong>Personalized one-to-one learning</strong>
-        <p>Choose a topic based on your current skill level and learning goal.</p>
-      </div>
-      <div class="actions">
-        <a class="btn primary" href="#booking">Book a Learning Session</a>
-        <a class="btn secondary" href="#curriculum">View Curriculum</a>
-      </div>
-    </div>
-    <div class="card">
-      <h3>What you can learn</h3>
-      <div class="steps">
-        <div class="step"><div class="step-number">01</div><div><strong>DevOps Fundamentals</strong><p>Linux, networking, Git and GitHub.</p></div></div>
-        <div class="step"><div class="step-number">02</div><div><strong>Cloud & Automation</strong><p>AWS, Azure, Terraform and Ansible.</p></div></div>
-        <div class="step"><div class="step-number">03</div><div><strong>Containers & CI/CD</strong><p>Docker, Jenkins and GitHub Actions.</p></div></div>
-        <div class="step"><div class="step-number">04</div><div><strong>Kubernetes & GitOps</strong><p>Kubernetes, Helm and Argo CD.</p></div></div>
-        <div class="step"><div class="step-number">05</div><div><strong>DevSecOps & Monitoring</strong><p>SonarQube, Trivy, Prometheus and Grafana.</p></div></div>
-      </div>
-    </div>
+<section id="training" class="darkSection">
+ <div class="container split">
+  <div><div class="eyebrow">FOR STUDENTS & PROFESSIONALS</div><h2>Learn DevOps with Personal Mentorship</h2><p>Learn concepts step by step with practical demonstrations, hands-on labs, doubt clearing and interview preparation.</p>
+   <div class="highlight"><strong>Personalized One-to-One Learning</strong><p>Choose a topic based on your current skill level and goals.</p></div>
+   <div class="actions"><a href="#booking" class="btn primary">Book a Learning Session</a><a href="#curriculum" class="btn secondary">View Curriculum</a></div>
   </div>
+  <div class="card">
+   <h3>Learning Journey</h3>
+   <div class="step"><div class="stepNo">01</div><div><strong>DevOps Fundamentals</strong><p>Linux, networking, Git and GitHub.</p></div></div>
+   <div class="step"><div class="stepNo">02</div><div><strong>Cloud & Automation</strong><p>AWS, Azure, Terraform and Ansible.</p></div></div>
+   <div class="step"><div class="stepNo">03</div><div><strong>Containers & CI/CD</strong><p>Docker, Jenkins and GitHub Actions.</p></div></div>
+   <div class="step"><div class="stepNo">04</div><div><strong>Kubernetes & GitOps</strong><p>Kubernetes, Helm and Argo CD.</p></div></div>
+   <div class="step"><div class="stepNo">05</div><div><strong>DevSecOps & Monitoring</strong><p>SonarQube, Trivy, Prometheus and Grafana.</p></div></div>
+  </div>
+ </div>
 </section>
 
 <section id="curriculum">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">PRACTICAL LEARNING ROADMAP</div>
-      <h2>DevOps Training Curriculum</h2>
-      <p>A suggested learning path. The pace and topics can be customized
-        according to your experience and goals.</p>
-    </div>
-    <div class="course-list">
-      <div class="course-item"><span>01</span> Linux & Networking</div>
-      <div class="course-item"><span>02</span> Git & GitHub</div>
-      <div class="course-item"><span>03</span> AWS & Azure Cloud</div>
-      <div class="course-item"><span>04</span> Docker & Containers</div>
-      <div class="course-item"><span>05</span> Jenkins & GitHub Actions</div>
-      <div class="course-item"><span>06</span> Terraform & Ansible</div>
-      <div class="course-item"><span>07</span> Kubernetes & Helm</div>
-      <div class="course-item"><span>08</span> Argo CD & GitOps</div>
-      <div class="course-item"><span>09</span> SonarQube & Trivy</div>
-      <div class="course-item"><span>10</span> Prometheus & Grafana</div>
-      <div class="course-item"><span>11</span> Production Support & Troubleshooting</div>
-      <div class="course-item"><span>12</span> End-to-End DevOps Project</div>
-    </div>
+ <div class="container">
+  <div class="head"><div class="eyebrow">PRACTICAL LEARNING ROADMAP</div><h2>DevOps Training Curriculum</h2><p>A suggested learning path. Pace and topics can be customized to your goals.</p></div>
+  <div class="curriculum">
+   <div><b>01</b> Linux & Networking</div><div><b>02</b> Git & GitHub</div>
+   <div><b>03</b> AWS & Azure</div><div><b>04</b> Docker & Containers</div>
+   <div><b>05</b> Jenkins & GitHub Actions</div><div><b>06</b> Terraform & Ansible</div>
+   <div><b>07</b> Kubernetes & Helm</div><div><b>08</b> Argo CD & GitOps</div>
+   <div><b>09</b> SonarQube & Trivy</div><div><b>10</b> Prometheus & Grafana</div>
+   <div><b>11</b> Production Support</div><div><b>12</b> End-to-End DevOps Project</div>
   </div>
+ </div>
 </section>
 
-<section id="booking" style="background:#0b1222">
-  <div class="container split">
-    <div>
-      <div class="eyebrow">PERSONALIZED MENTORSHIP</div>
-      <h2>Book Your One-to-One Session</h2>
-      <p>Want to learn a specific DevOps tool, solve a technical doubt,
-        prepare for an interview or build a project? Request a session.</p>
-      <div class="steps">
-        <div class="step"><div class="step-number">1</div><div><strong>Choose your topic</strong><p>Pick the skill or problem you want to work on.</p></div></div>
-        <div class="step"><div class="step-number">2</div><div><strong>Select date and time</strong><p>Share your preferred session schedule.</p></div></div>
-        <div class="step"><div class="step-number">3</div><div><strong>Confirm on WhatsApp</strong><p>Discuss availability and session fees directly.</p></div></div>
-      </div>
-      <p class="small">A request is not a confirmed appointment. Availability and fees will be confirmed personally.</p>
-    </div>
-
-    <div class="form-wrap">
-      <h3>Request a 1:1 Session</h3>
-      <form id="bookingForm">
-        <div class="form-grid">
-          <div class="field">
-            <label for="studentName">Your Name *</label>
-            <input id="studentName" required placeholder="Enter your name">
-          </div>
-          <div class="field">
-            <label for="studentEmail">Email *</label>
-            <input id="studentEmail" type="email" required placeholder="Your email">
-          </div>
-          <div class="field full">
-            <label for="topic">Session Topic *</label>
-            <select id="topic" required>
-              <option value="">Choose a topic</option>
-              <option>AWS / Azure Cloud</option>
-              <option>Linux / Git / GitHub</option>
-              <option>Docker / Kubernetes</option>
-              <option>Jenkins / GitHub Actions</option>
-              <option>Terraform / Ansible</option>
-              <option>DevSecOps</option>
-              <option>Interview Preparation</option>
-              <option>Project Guidance</option>
-              <option>Other / General Mentorship</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="sessionDate">Preferred Date *</label>
-            <input id="sessionDate" type="date" required>
-          </div>
-          <div class="field">
-            <label for="sessionTime">Preferred Time *</label>
-            <input id="sessionTime" type="time" required>
-          </div>
-          <div class="field full">
-            <label for="sessionMessage">What do you want to learn?</label>
-            <textarea id="sessionMessage" placeholder="Tell me about your goals or doubts..."></textarea>
-          </div>
-          <div class="field full">
-            <button class="btn primary" type="submit">Request Session on WhatsApp ↗</button>
-          </div>
-        </div>
-      </form>
-    </div>
+<!-- VIDEO LEARNING LIBRARY -->
+<section id="videos" class="darkSection">
+ <div class="container">
+  <div class="head"><div class="eyebrow">CLOUDMANTRA VIDEO LEARNING HUB</div><h2>Learn DevOps Step by Step</h2><p>Watch recorded lessons by Anju Kumari. Select a topic and explore the available tutorials.</p></div>
+  <div class="videoControls">
+   <input id="videoSearch" placeholder="Search videos...">
+   <select id="topicFilter"><option value="">All Topics</option></select>
   </div>
+  <div class="status" id="videoStatus">Loading lessons...</div>
+  <div class="videoGrid" id="videoGrid"></div>
+ </div>
 </section>
 
 <section id="projects">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">PRACTICAL WORK</div>
-      <h2>Projects & Technical Expertise</h2>
-      <p>Explore my GitHub profile for code, labs and project demonstrations.</p>
-    </div>
-    <div class="grid-3">
-      <div class="card"><div class="icon">☁️</div><h3>AWS Infrastructure Automation</h3><p>Terraform-based infrastructure provisioning and cloud configuration labs.</p><a class="project-link" href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener">Explore GitHub ↗</a></div>
-      <div class="card"><div class="icon">🔄</div><h3>CI/CD Automation</h3><p>Pipeline automation concepts using Jenkins and GitHub Actions.</p><a class="project-link" href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener">Explore GitHub ↗</a></div>
-      <div class="card"><div class="icon">🐳</div><h3>Kubernetes Deployment</h3><p>Container deployment, Kubernetes configuration and orchestration labs.</p><a class="project-link" href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener">Explore GitHub ↗</a></div>
-    </div>
-    <p class="small" style="text-align:center">Examples shown here describe areas of technical work. Visit GitHub for available repositories and demonstrations.</p>
+ <div class="container">
+  <div class="head"><div class="eyebrow">TECHNICAL WORK</div><h2>Projects & Technical Expertise</h2><p>Explore the GitHub profile for available repositories and project demonstrations.</p></div>
+  <div class="grid3">
+   <article class="card"><div class="icon">☁️</div><h3>AWS Infrastructure Automation</h3><p>Terraform-based infrastructure provisioning and cloud configuration labs.</p><a class="projectLink" href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener">Explore GitHub ↗</a></article>
+   <article class="card"><div class="icon">🔄</div><h3>CI/CD Automation</h3><p>Pipeline automation concepts using Jenkins and GitHub Actions.</p><a class="projectLink" href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener">Explore GitHub ↗</a></article>
+   <article class="card"><div class="icon">🐳</div><h3>Kubernetes Deployment</h3><p>Container deployment and orchestration learning labs.</p><a class="projectLink" href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener">Explore GitHub ↗</a></article>
   </div>
+  <p class="muted" style="text-align:center;margin-top:15px">Examples describe areas of technical work; visit GitHub for available repositories.</p>
+ </div>
 </section>
 
-<section id="about" style="background:#0b1222">
-  <div class="container split">
-    <div>
-      <div class="eyebrow">ABOUT YOUR MENTOR</div>
-      <h2>Hi, I'm Anju Kumari.</h2>
-      <p>I'm a DevOps Engineer with 4+ years of professional experience
-        working with cloud, automation, CI/CD and container technologies.</p>
-      <p style="margin-top:15px">Through CloudMantra, I want to make practical
-        DevOps learning accessible and help businesses improve their
-        cloud and deployment workflows.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://www.linkedin.com/in/devopsanju/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
-        <a class="btn secondary" href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-    </div>
-    <div class="card">
-      <h3>How I can help</h3>
-      <div class="steps">
-        <div class="step"><div class="step-number">✓</div><div><strong>For Businesses</strong><p>Cloud and DevOps project assistance.</p></div></div>
-        <div class="step"><div class="step-number">✓</div><div><strong>For Beginners</strong><p>Learn concepts with guided practical labs.</p></div></div>
-        <div class="step"><div class="step-number">✓</div><div><strong>For Professionals</strong><p>Technical doubt clearing and interview preparation.</p></div></div>
-      </div>
-    </div>
+<section id="about" class="darkSection">
+ <div class="container split">
+  <div><div class="eyebrow">ABOUT YOUR MENTOR</div><h2>Hi, I'm Anju Kumari.</h2><p>I'm a DevOps Engineer with 4+ years of professional experience working with cloud, automation, CI/CD and container technologies.</p><p style="margin-top:15px">Through CloudMantra, I share practical learning and help businesses improve their cloud and deployment workflows.</p>
+   <div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/devopsanju/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn secondary" href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
+  <div class="card"><h3>How I can help</h3>
+   <div class="step"><div class="stepNo">✓</div><div><strong>Businesses</strong><p>Cloud and DevOps project assistance.</p></div></div>
+   <div class="step"><div class="stepNo">✓</div><div><strong>Beginners</strong><p>Guided practical learning and labs.</p></div></div>
+   <div class="step"><div class="stepNo">✓</div><div><strong>Professionals</strong><p>Technical doubt clearing and interview preparation.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="booking">
+ <div class="container split">
+  <div><div class="eyebrow">PERSONALIZED MENTORSHIP</div><h2>Book Your One-to-One Session</h2><p>Choose a DevOps topic, share your preferred schedule and tell me what you want to learn.</p>
+   <div class="step"><div class="stepNo">1</div><div><strong>Choose your topic</strong><p>Select the skill or problem.</p></div></div>
+   <div class="step"><div class="stepNo">2</div><div><strong>Select date and time</strong><p>Share your preferred schedule.</p></div></div>
+   <div class="step"><div class="stepNo">3</div><div><strong>Confirm on WhatsApp</strong><p>Discuss availability and session fees.</p></div></div>
+   <p class="muted">A request is not a confirmed appointment. Availability and fees will be confirmed personally.</p>
+  </div>
+  <div class="formCard">
+   <h3>Request a 1:1 Session</h3>
+   <form id="bookingForm">
+    <div class="formGrid">
+     <div><label>Your Name *</label><input id="studentName" required placeholder="Your name"></div>
+     <div><label>Email *</label><input id="studentEmail" type="email" required placeholder="Your email"></div>
+     <div class="field full"><label>Session Topic *</label><select id="sessionTopic" required><option value="">Select topic</option><option>AWS / Azure</option><option>Linux / Git</option><option>Docker / Kubernetes</option><option>Jenkins / CI/CD</option><option>Terraform / Ansible</option><option>DevSecOps</option><option>Interview Preparation</option><option>Project Guidance</option><option>Other</option></select></div>
+     <div><label>Preferred Date *</label><input id="sessionDate" type="date" required></div>
+     <div><label>Preferred Time *</label><input id="sessionTime" type="time" required></div>
+     <div class="field full"><label>Learning Goals</label><textarea id="sessionMessage" placeholder="What do you want to learn?"></textarea></div>
+     <div class="field full"><button class="btn primary" type="submit">Request Session on WhatsApp ↗</button></div>
+    </div>
+   </form>
+  </div>
+ </div>
 </section>
 
 <section id="contact">
-  <div class="container">
-    <div class="cta">
-      <div class="eyebrow">LET'S WORK TOGETHER</div>
-      <h2>Have a Project or Learning Goal?</h2>
-      <p style="max-width:650px;margin:15px auto 25px">
-        Whether you need DevOps support for your business or want
-        personalized training, let's connect and discuss your requirements.
-      </p>
-      <div class="actions" style="justify-content:center">
-        <a class="btn whatsapp" href="https://wa.me/916295246792?text=Hello%20Anju%2C%20I%20want%20to%20discuss%20your%20DevOps%20services." target="_blank" rel="noopener">WhatsApp Enquiry ↗</a>
-        <a class="btn secondary" href="mailto:anjukumari3937@gmail.com">Send Email</a>
-      </div>
-    </div>
+ <div class="container">
+  <div class="cta"><div class="eyebrow">LET'S WORK TOGETHER</div><h2>Have a Project or Learning Goal?</h2><p style="max-width:650px;margin:15px auto">Whether you need DevOps support or personalized training, let's discuss your requirements.</p>
+   <div class="actions" style="justify-content:center">
+    <a class="btn green" href="https://wa.me/916295246792?text=Hello%20Anju%2C%20I%20want%20to%20discuss%20CloudMantra%20services." target="_blank" rel="noopener">WhatsApp Enquiry ↗</a>
+    <a class="btn secondary" href="mailto:anjukumari3937@gmail.com">Send Email</a>
+   </div>
   </div>
+ </div>
 </section>
 
 <section id="faq">
-  <div class="container" style="max-width:800px">
-    <div class="section-head">
-      <div class="eyebrow">FAQ</div>
-      <h2>Frequently Asked Questions</h2>
-    </div>
-    <div class="faq-item">
-      <div class="faq-question">Do you provide one-to-one DevOps training? <span>＋</span></div>
-      <div class="faq-answer"><p>Yes. You can request an individual session based on your learning goals and preferred schedule.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-question">Can I hire you for a DevOps project? <span>＋</span></div>
-      <div class="faq-answer"><p>Yes. Share your project requirements, technologies, scope and timeline to discuss availability and feasibility.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-question">Do you provide interview preparation? <span>＋</span></div>
-      <div class="faq-answer"><p>Yes. You can request sessions for DevOps concepts, technical questions and practical troubleshooting preparation.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-question">What are the training fees? <span>＋</span></div>
-      <div class="faq-answer"><p>Fees depend on the topic, session duration and learning requirements. Contact me to discuss the details.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-question">Is my booking automatically confirmed? <span>＋</span></div>
-      <div class="faq-answer"><p>No. The form sends a booking request through WhatsApp. Your session is confirmed only after availability is discussed and agreed.</p></div>
-    </div>
-  </div>
+ <div class="container" style="max-width:800px">
+  <div class="head"><div class="eyebrow">FAQ</div><h2>Frequently Asked Questions</h2></div>
+  <div class="faq"><div class="faqQ">Do you provide one-to-one training? <span>＋</span></div><div class="faqA"><p>Yes. Request an individual session based on your learning goals and schedule.</p></div></div>
+  <div class="faq"><div class="faqQ">Can I hire you for a project? <span>＋</span></div><div class="faqA"><p>Yes. Share your project scope, technologies and timeline to discuss feasibility and availability.</p></div></div>
+  <div class="faq"><div class="faqQ">Do you provide interview preparation? <span>＋</span></div><div class="faqA"><p>Yes. You can request sessions for DevOps concepts, technical questions and practical troubleshooting.</p></div></div>
+  <div class="faq"><div class="faqQ">What are the training fees? <span>＋</span></div><div class="faqA"><p>Fees depend on the topic and session duration. Contact me to discuss details.</p></div></div>
+  <div class="faq"><div class="faqQ">Is my session automatically confirmed? <span>＋</span></div><div class="faqA"><p>No. The form sends a WhatsApp request. Your session is confirmed after availability is agreed.</p></div></div>
+ </div>
 </section>
 
 </main>
 
-<footer>
-  <div class="container footer-row">
-    <div>
-      <a href="#home" class="logo">Cloud<span>Mantra.</span></a>
-      <p class="small">Learn. Build. Deploy.</p>
-      <p class="small">© <span id="year"></span> CloudMantra. All rights reserved.</p>
-    </div>
-    <div class="footer-links">
-      <a href="#freelancing">Freelancing</a>
-      <a href="#training">Training</a>
-      <a href="#booking">Book Session</a>
-      <a href="https://www.linkedin.com/in/devopsanju/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener">GitHub</a>
-    </div>
+<!-- ADMIN AREA: open through #admin -->
+<section id="adminArea" class="adminArea">
+ <div class="container adminBox">
+  <div class="head"><div class="eyebrow">CLOUDMANTRA PRIVATE AREA</div><h2>Admin Dashboard</h2><p>Manage your recorded DevOps lessons.</p></div>
+
+  <div class="formCard" id="adminLogin">
+   <h3>Admin Login</h3>
+   <form id="loginForm">
+    <label>Admin Email</label><input id="adminEmail" type="email" required>
+    <label>Password</label><input id="adminPassword" type="password" required>
+    <button class="btn primary" type="submit">Login</button>
+   </form>
+   <p class="status" id="loginStatus"></p>
   </div>
+
+  <div id="adminDashboard" class="hidden">
+   <div class="formCard">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+     <h3 id="editorHeading">Upload New Video</h3>
+     <button class="btn secondary smallbtn" id="logoutButton">Logout</button>
+    </div>
+    <form id="videoForm">
+     <input id="editId" type="hidden">
+     <input id="oldVideoPath" type="hidden">
+     <input id="oldThumbUrl" type="hidden">
+     <div class="formGrid">
+      <div class="field full"><label>Video Title *</label><input id="videoTitle" required placeholder="Introduction to Linux"></div>
+      <div class="field full"><label>Description</label><textarea id="videoDescription" placeholder="What will students learn?"></textarea></div>
+      <div><label>Topic *</label><select id="videoTopic" required>
+       <option value="">Select topic</option><option>Linux</option><option>Networking</option><option>Git & GitHub</option><option>AWS</option><option>Azure</option><option>Docker</option><option>Jenkins & CI/CD</option><option>Terraform</option><option>Ansible</option><option>Kubernetes</option><option>Helm & Argo CD</option><option>DevSecOps</option><option>Monitoring</option><option>Interview Preparation</option>
+      </select></div>
+      <div><label>Level</label><select id="videoLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+      <div><label>Duration</label><input id="videoDuration" placeholder="18 min"></div>
+      <div><label>Video File (MP4/WebM)</label><input id="videoFile" type="file" accept="video/mp4,video/webm"></div>
+      <div class="field full"><label>Thumbnail (optional)</label><input id="videoThumbnail" type="file" accept="image/*"></div>
+      <div class="field full"><label><input type="checkbox" id="videoPublished" checked style="width:auto"> Publish this lesson</label></div>
+      <div class="field full"><button class="btn primary" type="submit" id="saveVideoButton">Save Video</button><button class="btn secondary hidden" type="button" id="cancelEdit">Cancel Edit</button></div>
+     </div>
+    </form>
+    <p class="status" id="uploadStatus"></p>
+    <p class="muted">Starter uploader limit: 100 MB per video. For larger files, use resumable uploads and suitable storage.</p>
+   </div>
+
+   <div class="formCard" style="margin-top:22px">
+    <h3>Manage Videos</h3>
+    <button class="btn secondary smallbtn" id="refreshVideos">Refresh</button>
+    <div id="adminVideoList"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div id="playerModal">
+ <div class="playerBox">
+  <button class="btn red smallbtn closePlayer" id="closePlayer">Close ✕</button>
+  <h3 id="playerTitle">Lesson</h3>
+  <video id="mainPlayer" controls playsinline></video>
+  <p id="playerDescription"></p>
+ </div>
+</div>
+
+<footer>
+ <div class="container footerRow">
+  <div><a class="logo" href="#home">Cloud<span>Mantra.</span></a><p class="muted">Learn. Build. Deploy.</p><p class="muted">© <span id="year"></span> CloudMantra</p></div>
+  <div class="footerLinks"><a href="#freelancing">Freelancing</a><a href="#training">Training</a><a href="#videos">Videos</a><a href="#booking">Book Session</a><a href="https://www.linkedin.com/in/devopsanju/" target="_blank">LinkedIn</a><a href="https://github.com/anjusah1510-coder" target="_blank">GitHub</a></div>
+ </div>
 </footer>
 
-<a class="whatsapp-float" href="https://wa.me/916295246792?text=Hello%20Anju%2C%20I%20am%20interested%20in%20CloudMantra." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">☏ WhatsApp</a>
+<a class="whatsFloat" href="https://wa.me/916295246792?text=Hello%20Anju%2C%20I%20am%20interested%20in%20CloudMantra." target="_blank" rel="noopener">☏ WhatsApp</a>
 
 <script>
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
+/* =====================================================
+   SUPABASE CONFIGURATION
+   Replace these two values with your Supabase project
+   URL and publishable key.
+===================================================== */
 
-menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("show");
-  menuBtn.setAttribute("aria-expanded", navLinks.classList.contains("show"));
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+const BUCKET = "cloudmantra-videos";
+
+/* =====================================================
+   APPLICATION
+===================================================== */
+
+const CONFIGURED =
+ !SUPABASE_URL.includes("YOUR_") &&
+ !SUPABASE_KEY.includes("YOUR_");
+
+const db = CONFIGURED
+ ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)
+ : null;
+
+let currentVideos = [];
+let currentSession = null;
+
+const $ = id => document.getElementById(id);
+
+function setStatus(id,message){
+ $(id).textContent = message;
+}
+
+function safeText(tag,text,className){
+ const el=document.createElement(tag);
+ if(className)el.className=className;
+ el.textContent=text || "";
+ return el;
+}
+
+/* Navigation */
+
+$("menuButton").addEventListener("click",()=>{
+ $("navLinks").classList.toggle("open");
 });
 
-document.querySelectorAll("#navLinks a").forEach(link => {
-  link.addEventListener("click", () => navLinks.classList.remove("show"));
+document.querySelectorAll("#navLinks a").forEach(a=>{
+ a.addEventListener("click",()=>$("navLinks").classList.remove("open"));
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+/* Date validation */
 
-const dateInput = document.getElementById("sessionDate");
-const today = new Date();
-const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
-  .toISOString().split("T")[0];
-dateInput.min = localDate;
+$("year").textContent=new Date().getFullYear();
 
-document.getElementById("bookingForm").addEventListener("submit", function(e) {
-  e.preventDefault();
+const localToday=()=>{
+ const d=new Date();
+ d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+ return d.toISOString().slice(0,10);
+};
+$("sessionDate").min=localToday();
 
-  const name = document.getElementById("studentName").value.trim();
-  const email = document.getElementById("studentEmail").value.trim();
-  const topic = document.getElementById("topic").value;
-  const date = dateInput.value;
-  const time = document.getElementById("sessionTime").value;
-  const message = document.getElementById("sessionMessage").value.trim();
+/* WhatsApp session booking */
 
-  const text =
-`Hello Anju, I want to request a one-to-one DevOps session.
+$("bookingForm").addEventListener("submit",e=>{
+ e.preventDefault();
 
-Name: ${name}
-Email: ${email}
-Topic: ${topic}
-Preferred Date: ${date}
-Preferred Time: ${time}
-Learning Goals: ${message || "Not specified"}
+ const fields=[
+  ["Name",$("studentName").value.trim()],
+  ["Email",$("studentEmail").value.trim()],
+  ["Topic",$("sessionTopic").value],
+  ["Preferred Date",$("sessionDate").value],
+  ["Preferred Time",$("sessionTime").value],
+  ["Learning Goals",$("sessionMessage").value.trim() || "Not specified"]
+ ];
 
-Please let me know your availability and session fees.`;
+ const message="Hello Anju, I want to request a one-to-one DevOps session.\n\n"+
+ fields.map(x=>x[0]+": "+x[1]).join("\n")+
+ "\n\nPlease share availability and session fees.";
 
-  window.open("https://wa.me/916295246792?text=" + encodeURIComponent(text), "_blank");
+ window.open("https://wa.me/916295246792?text="+encodeURIComponent(message),"_blank");
 });
 
-document.querySelectorAll(".faq-question").forEach(question => {
-  question.addEventListener("click", () => {
-    const item = question.parentElement;
-    item.classList.toggle("active");
-    question.querySelector("span").textContent =
-      item.classList.contains("active") ? "−" : "＋";
-  });
+/* FAQ */
+
+document.querySelectorAll(".faqQ").forEach(q=>{
+ q.addEventListener("click",()=>{
+  const item=q.parentElement;
+  item.classList.toggle("active");
+  q.querySelector("span").textContent=item.classList.contains("active")?"−":"＋";
+ });
 });
+
+/* Admin route */
+
+function updateRoute(){
+ const isAdmin=location.hash==="#admin";
+ $("adminArea").classList.toggle("active",isAdmin);
+ $("publicSite").classList.toggle("hidden",isAdmin);
+ $("siteHeader").classList.toggle("hidden",isAdmin);
+ if(isAdmin)checkSession();
+}
+window.addEventListener("hashchange",updateRoute);
+
+/* Video library */
+
+function videoUrl(path){
+ return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+async function loadPublicVideos(){
+ if(!db){
+  $("videoStatus").textContent="Video library setup pending. Supabase configuration is required.";
+  $("videoGrid").innerHTML='<div class="empty">CloudMantra video library will appear here after backend setup.</div>';
+  return;
+ }
+
+ $("videoStatus").textContent="Loading lessons...";
+
+ const {data,error}=await db.from("videos")
+  .select("id,title,description,topic,level,duration,video_path,thumbnail_url")
+  .eq("is_published",true)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  $("videoStatus").textContent="Could not load videos: "+error.message;
+  return;
+ }
+
+ currentVideos=data||[];
+ buildTopicFilter();
+ renderPublicVideos();
+}
+
+function buildTopicFilter(){
+ const filter=$("topicFilter");
+ const previous=filter.value;
+ filter.replaceChildren(new Option("All Topics",""));
+ [...new Set(currentVideos.map(v=>v.topic))].sort().forEach(topic=>{
+  filter.add(new Option(topic,topic));
+ });
+ if([...filter.options].some(o=>o.value===previous))filter.value=previous;
+}
+
+function renderPublicVideos(){
+ const query=$("videoSearch").value.toLowerCase();
+ const topic=$("topicFilter").value;
+
+ const videos=currentVideos.filter(v=>
+  (v.title+" "+(v.description||"")+" "+v.topic).toLowerCase().includes(query)&&
+  (!topic||v.topic===topic)
+ );
+
+ const grid=$("videoGrid");
+ grid.replaceChildren();
+
+ $("videoStatus").textContent=videos.length
+  ? videos.length+" published lesson(s)"
+  : "No lessons found. New videos will be added soon.";
+
+ if(!videos.length){
+  grid.append(safeText("div","No videos available for this search.","empty"));
+  return;
+ }
+
+ videos.forEach(video=>{
+  const card=safeText("article","","videoCard");
+
+  if(video.thumbnail_url){
+   const image=safeText("img","");
+   image.src=video.thumbnail_url;
+   image.alt=video.title;
+   card.append(image);
+  }else{
+   const preview=safeText("div","","empty");
+   preview.textContent="▶ Video lesson";
+   card.append(preview);
+  }
+
+  const info=safeText("div","","videoInfo");
+  info.append(safeText("h3",video.title));
+  info.append(safeText("div",
+   video.topic+" • "+video.level+(video.duration?" • "+video.duration:""),
+   "videoBadge"
+  ));
+  info.append(safeText("p",video.description||""));
+
+  const play=safeText("button","▶ Watch Lesson","btn primary smallbtn");
+  play.addEventListener("click",()=>openPlayer(video));
+
+  info.append(play);
+  card.append(info);
+  grid.append(card);
+ });
+}
+
+function openPlayer(video){
+ $("playerTitle").textContent=video.title;
+ $("playerDescription").textContent=video.description||"";
+ $("mainPlayer").src=videoUrl(video.video_path);
+ $("playerModal").classList.add("open");
+ $("mainPlayer").load();
+}
+
+function closePlayer(){
+ $("mainPlayer").pause();
+ $("mainPlayer").removeAttribute("src");
+ $("mainPlayer").load();
+ $("playerModal").classList.remove("open");
+}
+
+$("closePlayer").addEventListener("click",closePlayer);
+$("playerModal").addEventListener("click",e=>{
+ if(e.target===$("playerModal"))closePlayer();
+});
+
+$("videoSearch").addEventListener("input",renderPublicVideos);
+$("topicFilter").addEventListener("change",renderPublicVideos);
+
+/* Admin login and session */
+
+function showAdmin(session){
+ currentSession=session;
+ const logged=!!session;
+ $("adminLogin").classList.toggle("hidden",logged);
+ $("adminDashboard").classList.toggle("hidden",!logged);
+ if(logged)loadAdminVideos();
+}
+
+async function checkSession(){
+ if(!db){
+  setStatus("loginStatus","Supabase configuration is required before admin login.");
+  return;
+ }
+ const {data,error}=await db.auth.getSession();
+ if(error){
+  setStatus("loginStatus",error.message);
+  return;
+ }
+ showAdmin(data.session);
+}
+
+if(db){
+ db.auth.onAuthStateChange((_event,session)=>{
+  currentSession=session;
+  showAdmin(session);
+ });
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!db)return setStatus("loginStatus","Please configure Supabase first.");
+
+ setStatus("loginStatus","Signing in...");
+ const {error}=await db.auth.signInWithPassword({
+  email:$("adminEmail").value.trim(),
+  password:$("adminPassword").value
+ });
+ setStatus("loginStatus",error?error.message:"Login successful.");
+});
+
+$("logoutButton").addEventListener("click",async()=>{
+ if(db)await db.auth.signOut();
+ showAdmin(null);
+});
+
+/* Admin list */
+
+async function loadAdminVideos(){
+ if(!db)return;
+ const list=$("adminVideoList");
+ list.textContent="Loading...";
+
+ const {data,error}=await db.from("videos")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  list.textContent=error.message;
+  return;
+ }
+
+ list.replaceChildren();
+
+ if(!data.length){
+  list.append(safeText("p","No videos uploaded yet."));
+  return;
+ }
+
+ data.forEach(video=>{
+  const row=safeText("div","","adminVideo");
+  const details=safeText("div","");
+  details.append(safeText("strong",video.title));
+  details.append(safeText("p",
+   video.topic+" • "+video.level+" • "+
+   (video.is_published?"Published":"Unpublished")
+  ));
+
+  const buttons=safeText("div","","adminButtons");
+
+  const edit=safeText("button","Edit","btn secondary smallbtn");
+  edit.addEventListener("click",()=>editVideo(video));
+
+  const publish=safeText("button",
+   video.is_published?"Unpublish":"Publish",
+   "btn secondary smallbtn"
+  );
+  publish.addEventListener("click",()=>togglePublish(video));
+
+  const remove=safeText("button","Delete","btn red smallbtn");
+  remove.addEventListener("click",()=>deleteVideo(video));
+
+  buttons.append(edit,publish,remove);
+  row.append(details,buttons);
+  list.append(row);
+ });
+}
+
+$("refreshVideos").addEventListener("click",loadAdminVideos);
+
+async function togglePublish(video){
+ const {error}=await db.from("videos")
+  .update({is_published:!video.is_published})
+  .eq("id",video.id);
+
+ if(error)alert(error.message);
+ else{
+  loadAdminVideos();
+  loadPublicVideos();
+ }
+}
+
+/* Edit video metadata */
+
+function editVideo(video){
+ $("editId").value=video.id;
+ $("oldVideoPath").value=video.video_path;
+ $("oldThumbUrl").value=video.thumbnail_url||"";
+ $("videoTitle").value=video.title;
+ $("videoDescription").value=video.description||"";
+ $("videoTopic").value=video.topic;
+ $("videoLevel").value=video.level;
+ $("videoDuration").value=video.duration||"";
+ $("videoPublished").checked=video.is_published;
+ $("editorHeading").textContent="Edit Video Details";
+ $("saveVideoButton").textContent="Update Video";
+ $("cancelEdit").classList.remove("hidden");
+ $("videoForm").scrollIntoView({behavior:"smooth"});
+}
+
+function resetEditor(){
+ $("videoForm").reset();
+ $("editId").value="";
+ $("oldVideoPath").value="";
+ $("oldThumbUrl").value="";
+ $("videoPublished").checked=true;
+ $("editorHeading").textContent="Upload New Video";
+ $("saveVideoButton").textContent="Save Video";
+ $("cancelEdit").classList.add("hidden");
+}
+
+$("cancelEdit").addEventListener("click",resetEditor);
+
+/* Delete video and storage objects */
+
+async function deleteVideo(video){
+ if(!confirm("Permanently delete "+video.title+"?"))return;
+
+ const paths=[video.video_path];
+ const thumbPath=storagePathFromUrl(video.thumbnail_url);
+ if(thumbPath)paths.push(thumbPath);
+
+ const {error:storageError}=await db.storage.from(BUCKET).remove(paths);
+ if(storageError){
+  alert("Storage deletion failed: "+storageError.message);
+  return;
+ }
+
+ const {error}=await db.from("videos").delete().eq("id",video.id);
+ if(error)alert(error.message);
+ else{
+  loadAdminVideos();
+  loadPublicVideos();
+ }
+}
+
+function storagePathFromUrl(url){
+ if(!url)return null;
+ const marker="/"+BUCKET+"/";
+ const index=url.indexOf(marker);
+ return index<0?null:decodeURIComponent(url.slice(index+marker.length));
+}
+
+/* Upload and update */
+
+$("videoForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ if(!db)return setStatus("uploadStatus","Configure Supabase first.");
+ if(!currentSession)return setStatus("uploadStatus","Please log in first.");
+
+ const file=$("videoFile").files[0];
+ const thumbnail=$("videoThumbnail").files[0];
+ const editId=$("editId").value;
+
+ if(!editId&&!file){
+  return setStatus("uploadStatus","Please choose a video file.");
+ }
+
+ if(file){
+  if(!["video/mp4","video/webm"].includes(file.type)){
+   return setStatus("uploadStatus","Only MP4 and WebM files are accepted.");
+  }
+  if(file.size>100*1024*1024){
+   return setStatus("uploadStatus","Please select a video under 100 MB.");
+  }
+ }
+
+ if(thumbnail&&!thumbnail.type.startsWith("image/")){
+  return setStatus("uploadStatus","Please select an image thumbnail.");
+ }
+
+ let uploadedVideoPath=$("oldVideoPath").value;
+ let uploadedThumbUrl=$("oldThumbUrl").value;
+ let newVideoPath=null;
+ let newThumbPath=null;
+
+ try{
+  $("saveVideoButton").disabled=true;
+  setStatus("uploadStatus","Saving video...");
+
+  if(file){
+   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+   newVideoPath="lessons/"+crypto.randomUUID()+"-"+safeName;
+
+   const {error}=await db.storage.from(BUCKET).upload(newVideoPath,file,{
+    contentType:file.type,upsert:false
+   });
+   if(error)throw error;
+   uploadedVideoPath=newVideoPath;
+  }
+
+  if(thumbnail){
+   const safeName=thumbnail.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+   newThumbPath="thumbnails/"+crypto.randomUUID()+"-"+safeName;
+
+   const {error}=await db.storage.from(BUCKET).upload(newThumbPath,thumbnail,{
+    contentType:thumbnail.type,upsert:false
+   });
+   if(error)throw error;
+
+   uploadedThumbUrl=db.storage.from(BUCKET).getPublicUrl(newThumbPath).data.publicUrl;
+  }
+
+  const record={
+   title:$("videoTitle").value.trim(),
+   description:$("videoDescription").value.trim(),
+   topic:$("videoTopic").value,
+   level:$("videoLevel").value,
+   duration:$("videoDuration").value.trim(),
+   video_path:uploadedVideoPath,
+   thumbnail_url:uploadedThumbUrl,
+   is_published:$("videoPublished").checked
+  };
+
+  let result;
+  if(editId){
+   result=await db.from("videos").update(record).eq("id",editId);
+  }else{
+   result=await db.from("videos").insert(record);
+  }
+
+  if(result.error)throw result.error;
+
+  // Remove replaced files only after the database update succeeds.
+  if(editId&&file){
+   const oldPath=$("oldVideoPath").value;
+   if(oldPath)await db.storage.from(BUCKET).remove([oldPath]);
+  }
+
+  if(editId&&thumbnail){
+   const oldThumb=storagePathFromUrl($("oldThumbUrl").value);
+   if(oldThumb)await db.storage.from(BUCKET).remove([oldThumb]);
+  }
+
+  setStatus("uploadStatus","Video saved successfully!");
+  resetEditor();
+  await loadAdminVideos();
+  await loadPublicVideos();
+
+ }catch(error){
+  // Keep newly uploaded files from becoming orphaned on failed saves.
+  const cleanup=[];
+  if(newVideoPath)cleanup.push(newVideoPath);
+  if(newThumbPath)cleanup.push(newThumbPath);
+  if(cleanup.length)await db.storage.from(BUCKET).remove(cleanup);
+
+  setStatus("uploadStatus","Error: "+error.message);
+ }finally{
+  $("saveVideoButton").disabled=false;
+ }
+});
+
+/* Initial loading */
+
+loadPublicVideos();
+updateRoute();
 </script>
-
 </body>
 </html>
