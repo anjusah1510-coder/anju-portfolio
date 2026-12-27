@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CloudMantra | Anju Kumari · DevOps & Cloud</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -50,8 +49,6 @@ ul{padding-left:20px;color:#bdc8df}
 li{margin:6px 0}
 .timeline{border-left:2px solid #755cf1;padding-left:22px;margin:25px 0}
 .timeline .card{margin:16px 0}
-details{border-bottom:1px solid #303a52;padding:16px 0}
-summary{cursor:pointer;font-weight:650}
 footer{padding:30px 28px;color:#a8b4ce;font-size:14px}
 dialog{width:min(470px,92vw);border:1px solid #495274;border-radius:20px;background:#141c30;color:white;padding:26px}
 dialog::backdrop{background:#000a}
@@ -70,22 +67,6 @@ textarea{resize:vertical}
 .wa-inline{background:#128c4c!important}
 .roadmap-extra{margin-top:20px}
 .roadmap-extra .card{border-color:#6758a5}
-
-/* Video Library */
-.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:25px}
-.video-card{background:linear-gradient(145deg,#151e33,#101728);border:1px solid #29334d;border-radius:18px;padding:16px;overflow:hidden}
-.video-wrapper{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
-.video-wrapper iframe{width:100%;height:100%;border:0}
-.video-card video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:12px}
-.video-card h3{margin-top:14px}
-.topic-label{display:inline-block;padding:4px 10px;border-radius:20px;background:#292047;color:#c9bcff;font-size:12px;margin-top:10px}
-.admin-panel{margin-top:30px;border:1px solid #6555ad;background:#111a30;padding:24px;border-radius:18px}
-.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-.video-status{margin-top:15px;color:#8ce6bd}
-.progress-track{height:9px;background:#263047;border-radius:10px;margin-top:12px;overflow:hidden}
-.progress-bar{height:100%;width:0;background:#72dfbd;transition:width .2s}
-.youtube-channel-card{margin-top:25px;padding:25px;border:1px solid #713d48;border-radius:18px;background:linear-gradient(130deg,#29151d,#151a30);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.youtube-channel-card p{margin-top:5px}
 [hidden]{display:none!important}
 
 @media(max-width:850px){
@@ -98,7 +79,7 @@ textarea{resize:vertical}
 }
 @media(max-width:570px){
 nav,main,footer{padding-left:18px;padding-right:18px}
-.grid,.two,.video-grid{grid-template-columns:1fr}
+.grid,.two{grid-template-columns:1fr}
 section{padding:42px 0}
 h1{letter-spacing:-2px}
 .hero{gap:20px}
@@ -106,8 +87,6 @@ h1{letter-spacing:-2px}
 .brand{font-size:22px}
 .wa-float{right:12px;bottom:12px;font-size:14px;padding:10px 15px}
 footer{padding-bottom:75px}
-.admin-panel{padding:16px}
-.youtube-channel-card{padding:18px}
 }
 </style>
 </head>
@@ -116,7 +95,11 @@ footer{padding-bottom:75px}
 <header>
 <nav>
 <a class="brand" href="#home"><span class="logo">&gt;_</span>CloudMantra</a>
-<button class="menu" type="button" aria-label="Open navigation menu" aria-controls="site-links" aria-expanded="false"><span></span><span></span><span></span></button>
+
+<button class="menu" type="button" aria-label="Open navigation menu" aria-controls="site-links" aria-expanded="false">
+<span></span><span></span><span></span>
+</button>
+
 <div class="links" id="site-links">
 <a href="#home">Home</a>
 <a href="#about">About</a>
@@ -124,7 +107,6 @@ footer{padding-bottom:75px}
 <a href="#experience">Experience</a>
 <a href="#services">Services</a>
 <a href="#training">Training</a>
-<a href="#videos">Video Library</a>
 <a href="https://www.youtube.com/@CloudMantraByAnju" class="youtube-nav" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
 <a href="#contact">Contact</a>
 </div>
@@ -144,6 +126,7 @@ footer{padding-bottom:75px}
 <a class="btn youtube-btn" href="https://www.youtube.com/@CloudMantraByAnju" target="_blank" rel="noopener noreferrer">▶ Visit My YouTube</a>
 </div>
 </div>
+
 <div class="portrait">
 <img src="anju.webp" alt="Anju Kumari, DevOps Engineer and mentor">
 <div class="portrait-label"><strong>Anju Kumari</strong><small>DevOps Engineer · Mentor</small></div>
@@ -151,18 +134,23 @@ footer{padding-bottom:75px}
 </div>
 
 <div class="strip">
-<span><b>4+</b> Years Experience</span><span><b>AWS</b> & Azure</span><span><b>Hands-on</b> Learning</span><span><b>Online</b> Mentorship</span>
+<span><b>4+</b> Years Experience</span>
+<span><b>AWS</b> & Azure</span>
+<span><b>Hands-on</b> Learning</span>
+<span><b>Online</b> Mentorship</span>
 </div>
 
 <section id="about">
 <div class="eyebrow">About the mentor</div>
 <h2>Engineering skills. Sharing knowledge.</h2>
+
 <div class="two">
 <div>
 <h3>Hello, I'm Anju Kumari</h3>
 <p>I am a DevOps Engineer with over four years of professional experience in cloud infrastructure, CI/CD pipelines, containerization, Linux administration and deployment workflows.</p>
 <p style="margin-top:12px">My focus is building reliable infrastructure, simplifying deployments and helping learners develop practical DevOps skills and professional communication confidence.</p>
 </div>
+
 <div class="card">
 <div class="eyebrow">Professional focus</div>
 <h3>DevOps Engineer · Mentor</h3>
@@ -178,8 +166,10 @@ footer{padding-bottom:75px}
 </section>
 
 <section id="skills">
-<div class="eyebrow">Technical expertise</div><h2>Skills & technologies</h2>
+<div class="eyebrow">Technical expertise</div>
+<h2>Skills & technologies</h2>
 <p>Cloud infrastructure, automation and application delivery.</p>
+
 <div class="grid">
 <div class="card"><h3>Cloud & IaC</h3><div class="tags">AWS · Microsoft Azure · Terraform · Ansible</div></div>
 <div class="card"><h3>Containers & GitOps</h3><div class="tags">Docker · Kubernetes · EKS · AKS · Helm · Argo CD</div></div>
@@ -190,11 +180,14 @@ footer{padding-bottom:75px}
 </section>
 
 <section id="experience">
-<div class="eyebrow">Career journey</div><h2>Professional experience</h2>
+<div class="eyebrow">Career journey</div>
+<h2>Professional experience</h2>
+
 <div class="timeline">
 <div class="card">
 <span class="pill">March 2024 – Present · Remote</span>
-<h3>DevOps Engineer</h3><p>Legalex Services LLP · Full-time · Delhi, India</p>
+<h3>DevOps Engineer</h3>
+<p>Legalex Services LLP · Full-time · Delhi, India</p>
 <ul>
 <li>Manage AWS and Azure infrastructure, IAM, networking and storage.</li>
 <li>Build CI/CD pipelines with Jenkins, GitHub Actions and Azure DevOps.</li>
@@ -203,9 +196,11 @@ footer{padding-bottom:75px}
 <li>Monitor with Prometheus, Grafana, CloudWatch and Azure Monitor.</li>
 </ul>
 </div>
+
 <div class="card">
 <span class="pill">December 2022 – February 2024 · On-site</span>
-<h3>DevOps Engineer</h3><p>Legalex Services LLP</p>
+<h3>DevOps Engineer</h3>
+<p>Legalex Services LLP</p>
 <ul>
 <li>Managed Azure infrastructure and Azure DevOps pipelines.</li>
 <li>Automated build and release workflows across environments.</li>
@@ -214,21 +209,58 @@ footer{padding-bottom:75px}
 </ul>
 </div>
 </div>
+
 <a href="https://www.linkedin.com/company/107868955/" target="_blank" rel="noopener noreferrer" class="muted">View company on LinkedIn ↗</a>
 </section>
 
 <section id="services">
-<div class="eyebrow">CloudMantra services</div><h2>Work and learn together</h2>
+<div class="eyebrow">CloudMantra services</div>
+<h2>Work and learn together</h2>
+
 <div class="grid">
-<div class="card"><span class="num">01 / PROJECTS</span><h3>DevOps Project Support</h3><ul><li>AWS and Linux environments</li><li>Git and GitHub workflows</li><li>Docker containerization</li><li>Jenkins pipeline assistance</li></ul><button class="btn secondary" onclick="enquire('DevOps Project Support')">Discuss Project</button></div>
-<div class="card"><span class="num">02 / LEARNING</span><h3>DevOps Training</h3><ul><li>Beginner to advanced DevOps</li><li>AWS, Azure, Terraform and Ansible</li><li>Docker, Kubernetes and Helm</li><li>CI/CD, GitOps, DevSecOps</li></ul><button class="btn secondary" onclick="enquire('DevOps Training')">Enquire About Training</button></div>
-<div class="card"><span class="num">03 / CONFIDENCE</span><h3>Communication Classes</h3><ul><li>Spoken English practice</li><li>Interview communication</li><li>Workplace conversations</li><li>Presentation confidence</li></ul><button class="btn secondary" onclick="enquire('Communication Classes')">Enquire About Classes</button></div>
+<div class="card">
+<span class="num">01 / PROJECTS</span>
+<h3>DevOps Project Support</h3>
+<ul>
+<li>AWS and Linux environments</li>
+<li>Git and GitHub workflows</li>
+<li>Docker containerization</li>
+<li>Jenkins pipeline assistance</li>
+</ul>
+<button class="btn secondary" onclick="enquire('DevOps Project Support')">Discuss Project</button>
+</div>
+
+<div class="card">
+<span class="num">02 / LEARNING</span>
+<h3>DevOps Training</h3>
+<ul>
+<li>Beginner to advanced DevOps</li>
+<li>AWS, Azure, Terraform and Ansible</li>
+<li>Docker, Kubernetes and Helm</li>
+<li>CI/CD, GitOps, DevSecOps</li>
+</ul>
+<button class="btn secondary" onclick="enquire('DevOps Training')">Enquire About Training</button>
+</div>
+
+<div class="card">
+<span class="num">03 / CONFIDENCE</span>
+<h3>Communication Classes</h3>
+<ul>
+<li>Spoken English practice</li>
+<li>Interview communication</li>
+<li>Workplace conversations</li>
+<li>Presentation confidence</li>
+</ul>
+<button class="btn secondary" onclick="enquire('Communication Classes')">Enquire About Classes</button>
+</div>
 </div>
 </section>
 
 <section id="training">
-<div class="eyebrow">Practical learning path</div><h2>DevOps: Beginner to Advanced</h2>
+<div class="eyebrow">Practical learning path</div>
+<h2>DevOps: Beginner to Advanced</h2>
 <p>Build practical skills through guided labs and projects.</p>
+
 <div class="grid roadmap-extra">
 <div class="card"><span class="num">01</span><h3>Linux & Networking</h3><p>Linux administration, permissions, processes, DNS and TCP/IP.</p></div>
 <div class="card"><span class="num">02</span><h3>Git & GitHub</h3><p>Branching, merging, pull requests and collaboration.</p></div>
@@ -243,79 +275,18 @@ footer{padding-bottom:75px}
 <div class="card"><span class="num">11</span><h3>Production Operations</h3><p>Releases, incident troubleshooting and reliability.</p></div>
 <div class="card"><span class="num">12</span><h3>End-to-End Project</h3><p>Cloud infrastructure, CI/CD and Kubernetes deployment.</p></div>
 </div>
+
 <div class="two">
-<div class="card"><h3>Learning format</h3><p>Online one-to-one or small-group learning, guided practice and doubt-clearing sessions.</p><button class="btn" onclick="enquire('DevOps Training')">Enquire About Training →</button></div>
-<div class="card"><h3>Speak with confidence</h3><p>Guided practice in spoken English, interviews and workplace conversations.</p><button class="btn secondary" onclick="enquire('Communication Classes')">Enquire About Classes</button></div>
-</div>
-</section>
-
-<!-- VIDEO LIBRARY -->
-<section id="videos">
-<div class="eyebrow">CloudMantra Video Academy</div>
-<h2>Learn with Practical Videos</h2>
-<p>Watch topic-wise DevOps, AWS, Azure, Docker, Kubernetes and CI/CD tutorials.</p>
-
-<div class="youtube-channel-card">
-<div>
-<div class="eyebrow">Official YouTube Channel</div>
-<h3>CloudMantra by Anju Kumari</h3>
-<p>Subscribe and explore more DevOps and Cloud tutorials on YouTube.</p>
-</div>
-<a class="btn youtube-btn" href="https://www.youtube.com/@CloudMantraByAnju" target="_blank" rel="noopener noreferrer">▶ Visit YouTube Channel ↗</a>
+<div class="card">
+<h3>Learning format</h3>
+<p>Online one-to-one or small-group learning, guided practice and doubt-clearing sessions.</p>
+<button class="btn" onclick="enquire('DevOps Training')">Enquire About Training →</button>
 </div>
 
-<div class="video-grid" id="videoGrid">
-<div class="video-card">
-<div class="video-wrapper">
-<iframe
-src="https://www.youtube-nocookie.com/embed/77ySETrLyhQ"
-title="CloudMantra Demo"
-loading="lazy"
-referrerpolicy="strict-origin-when-cross-origin"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-allowfullscreen>
-</iframe>
-</div>
-<span class="topic-label">DevOps Training</span>
-<h3>CloudMantra Demo</h3>
-<p>Introduction to practical DevOps and Cloud training.</p>
-<a class="btn secondary" href="https://www.youtube.com/@CloudMantraByAnju" target="_blank" rel="noopener noreferrer">Visit YouTube Channel ↗</a>
-</div>
-</div>
-<p id="videoMessage" class="small"></p>
-
-<div class="admin-panel">
-<div class="eyebrow">Private Admin Area</div>
-<h3>CloudMantra Admin Dashboard</h3>
-<p class="small">Only the authorized admin can upload training videos.</p>
-
-<div id="adminLogin">
-<label>Admin Email</label>
-<input type="email" id="adminEmail" placeholder="Enter admin email" autocomplete="username">
-<label>Password</label>
-<input type="password" id="adminPassword" placeholder="Enter password" autocomplete="current-password">
-<button type="button" onclick="adminLoginUser()">Admin Login</button>
-</div>
-
-<div id="adminDashboard" hidden>
-<h3>Upload New Video</h3>
-<p class="small">Existing Supabase video upload feature (maximum 50 MB).</p>
-<label>Video Title</label>
-<input type="text" id="videoTitle" placeholder="AWS EC2 Complete Tutorial">
-<label>Select Topic</label>
-<select id="videoTopic">
-<option>Linux</option><option>Git & GitHub</option><option>AWS</option><option>Azure</option><option>Docker</option><option>Kubernetes</option><option>Jenkins</option><option>Terraform</option><option>DevSecOps</option><option>Monitoring</option><option>Other</option>
-</select>
-<label>Video Description</label>
-<textarea id="videoDescription" rows="3" placeholder="Write about this video..."></textarea>
-<label>Select Video File (MP4/WebM/OGG)</label>
-<input type="file" id="videoFile" accept="video/mp4,video/webm,video/ogg">
-<div class="progress-track"><div id="uploadProgress" class="progress-bar"></div></div>
-<p id="uploadStatus" class="video-status"></p>
-<div class="admin-actions">
-<button type="button" id="uploadButton" onclick="uploadCloudVideo()">Upload Video</button>
-<button type="button" class="btn secondary" onclick="adminLogoutUser()">Logout</button>
-</div>
+<div class="card">
+<h3>Speak with confidence</h3>
+<p>Guided practice in spoken English, interviews and workplace conversations.</p>
+<button class="btn secondary" onclick="enquire('Communication Classes')">Enquire About Classes</button>
 </div>
 </div>
 </section>
@@ -324,6 +295,7 @@ allowfullscreen>
 <div class="eyebrow">Let's connect</div>
 <h2>Have a project or learning goal?</h2>
 <p>Reach out for DevOps support, training, communication sessions or professional collaboration.</p>
+
 <div class="contactlinks">
 <a class="btn wa-inline" href="https://api.whatsapp.com/send?phone=916295246792" target="_blank" rel="noopener noreferrer">WhatsApp Training Enquiry</a>
 <button onclick="enquire('General Enquiry')">Send an Enquiry</button>
@@ -332,46 +304,48 @@ allowfullscreen>
 <a class="btn secondary" href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 <a class="btn youtube-btn" href="https://www.youtube.com/@CloudMantraByAnju" target="_blank" rel="noopener noreferrer">▶ YouTube Channel ↗</a>
 </div>
+
 <p class="small" style="margin-top:14px">anjukumari3937@gmail.com</p>
 </section>
+
 </main>
 
 <a class="wa-float" href="https://api.whatsapp.com/send?phone=916295246792" target="_blank" rel="noopener noreferrer">WhatsApp · Chat</a>
+
 <footer>© 2026 CloudMantra · Anju Kumari · Learn. Build. Deploy.</footer>
 
 <dialog id="enquiry">
 <button class="close" onclick="document.getElementById('enquiry').close()">×</button>
 <h3>CloudMantra Enquiry</h3>
 <p class="small">Fill in your details to open an email draft.</p>
+
 <form id="enquiryForm">
 <label>Your name<input name="name" required></label>
 <label>Your email<input name="email" type="email" required></label>
+
 <label>Interested in
 <select name="topic" id="enquiryTopic">
-<option>General Enquiry</option><option>DevOps Training</option><option>DevOps Project Support</option><option>Communication Classes</option>
+<option>General Enquiry</option>
+<option>DevOps Training</option>
+<option>DevOps Project Support</option>
+<option>Communication Classes</option>
 </select>
 </label>
+
 <label>Message<textarea name="message" rows="3" required></textarea></label>
 <button type="submit" style="margin-top:16px">Open Email Draft</button>
 </form>
 </dialog>
 
 <script>
-// SUPABASE CONFIGURATION
-const SUPABASE_URL="https://lyeamqwbcblcqgrglrjm.supabase.co";
-const SUPABASE_KEY="sb_publishable_pNznKutSE0Vi112DHELpiA_C8hAI4SM";
-const VIDEO_BUCKET="cloudmantra-videos";
-const ADMIN_EMAIL="anjukumari3937@gmail.com";
-const YOUTUBE_CHANNEL="https://www.youtube.com/@CloudMantraByAnju";
-const cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-// WHATSAPP
+// WHATSAPP CONFIGURATION
 const WHATSAPP_NUMBER="916295246792";
 const WHATSAPP_MESSAGE="Hi Anju, I am interested in CloudMantra DevOps training.";
 
 function getWhatsAppLink(){
  return "https://api.whatsapp.com/send?phone="+WHATSAPP_NUMBER+"&text="+encodeURIComponent(WHATSAPP_MESSAGE);
 }
+
 document.querySelectorAll(".wa-inline,.wa-float").forEach(link=>{
  link.href=getWhatsAppLink();
  link.target="_blank";
@@ -380,276 +354,46 @@ document.querySelectorAll(".wa-inline,.wa-float").forEach(link=>{
 
 // ENQUIRY
 const dialog=document.getElementById("enquiry");
+
 function enquire(topic){
  document.getElementById("enquiryTopic").value=topic;
  dialog.showModal();
 }
+
 document.getElementById("enquiryForm").addEventListener("submit",e=>{
  e.preventDefault();
+
  const d=new FormData(e.target);
  const subject="CloudMantra: "+d.get("topic");
- const body="Name: "+d.get("name")+"\nEmail: "+d.get("email")+"\nInterest: "+d.get("topic")+"\n\n"+d.get("message");
- location.href="mailto:anjukumari3937@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+
+ const body="Name: "+d.get("name")+
+ "\nEmail: "+d.get("email")+
+ "\nInterest: "+d.get("topic")+
+ "\n\n"+d.get("message");
+
+ location.href="mailto:anjukumari3937@gmail.com?subject="+
+ encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
 });
 
 // MOBILE MENU
 const menuButton=document.querySelector(".menu");
 const siteLinks=document.querySelector(".links");
+
 menuButton.addEventListener("click",()=>{
  const isOpen=menuButton.getAttribute("aria-expanded")==="true";
+
  menuButton.setAttribute("aria-expanded",String(!isOpen));
  menuButton.setAttribute("aria-label",isOpen?"Open navigation menu":"Close navigation menu");
+
  siteLinks.classList.toggle("open",!isOpen);
 });
+
 document.querySelectorAll(".links a").forEach(a=>{
  a.addEventListener("click",()=>{
   siteLinks.classList.remove("open");
   menuButton.setAttribute("aria-expanded","false");
  });
 });
-
-// VIDEO LIBRARY
-async function loadCloudVideos(){
- const grid=document.getElementById("videoGrid");
- const message=document.getElementById("videoMessage");
- grid.replaceChildren();
-
- const {data,error}=await cloudClient
-  .from("cloudmantra_videos")
-  .select("*")
-  .order("created_at",{ascending:false});
-
- const {data:authData}=await cloudClient.auth.getSession();
- const isAdmin=authData.session?.user?.email===ADMIN_EMAIL;
-
- if(error){
-  message.textContent="Additional uploaded videos could not be loaded: "+error.message;
-  return;
- }
- message.textContent="";
-
- (data||[]).forEach(video=>{
-  const card=document.createElement("div");
-  card.className="video-card";
-
-  if(video.youtube_url){
-   const wrapper=document.createElement("div");
-   wrapper.className="video-wrapper";
-   const iframe=document.createElement("iframe");
-   iframe.src=video.youtube_url;
-   iframe.title=video.title||"CloudMantra training video";
-   iframe.loading="lazy";
-   iframe.allowFullscreen=true;
-   iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-   wrapper.append(iframe);
-   card.append(wrapper);
-  }else if(video.storage_path){
-   const player=document.createElement("video");
-   player.controls=true;
-   player.preload="metadata";
-   player.playsInline=true;
-   const {data:urlData}=cloudClient.storage.from(VIDEO_BUCKET).getPublicUrl(video.storage_path);
-   player.src=urlData.publicUrl;
-   card.append(player);
-  }else{
-   return;
-  }
-
-  const topic=document.createElement("span");
-  topic.className="topic-label";
-  topic.textContent=video.topic||"Other";
-
-  const heading=document.createElement("h3");
-  heading.textContent=video.title||"Untitled video";
-
-  const description=document.createElement("p");
-  description.textContent=video.description||"";
-
-  card.append(topic,heading,description);
-
-  if(isAdmin){
-   const deleteButton=document.createElement("button");
-   deleteButton.type="button";
-   deleteButton.className="btn secondary";
-   deleteButton.textContent="Delete Video";
-   deleteButton.addEventListener("click",()=>deleteCloudVideo(video.id,video.storage_path));
-   card.append(deleteButton);
-  }
-  grid.append(card);
- });
-}
-
-// ADMIN LOGIN
-async function adminLoginUser(){
- const email=document.getElementById("adminEmail").value.trim();
- const password=document.getElementById("adminPassword").value;
-
- if(!email||!password){
-  alert("Please enter email and password.");
-  return;
- }
- if(email.toLowerCase()!==ADMIN_EMAIL){
-  alert("This email is not authorized as CloudMantra admin.");
-  return;
- }
-
- const {data,error}=await cloudClient.auth.signInWithPassword({email,password});
- if(error){
-  alert("Login failed: "+error.message);
-  return;
- }
- if(data.user?.email!==ADMIN_EMAIL){
-  await cloudClient.auth.signOut();
-  alert("Unauthorized account.");
-  return;
- }
-
- document.getElementById("adminPassword").value="";
- updateAdminUI(true);
- await loadCloudVideos();
- alert("Admin login successful!");
-}
-
-function updateAdminUI(isLoggedIn){
- document.getElementById("adminLogin").hidden=isLoggedIn;
- document.getElementById("adminDashboard").hidden=!isLoggedIn;
-}
-
-// ADMIN LOGOUT
-async function adminLogoutUser(){
- const {error}=await cloudClient.auth.signOut();
- if(error){
-  alert(error.message);
-  return;
- }
- updateAdminUI(false);
- await loadCloudVideos();
-}
-
-// SUPABASE VIDEO UPLOAD
-async function uploadCloudVideo(){
- const title=document.getElementById("videoTitle").value.trim();
- const topic=document.getElementById("videoTopic").value;
- const description=document.getElementById("videoDescription").value.trim();
- const file=document.getElementById("videoFile").files[0];
-
- const status=document.getElementById("uploadStatus");
- const button=document.getElementById("uploadButton");
- const progress=document.getElementById("uploadProgress");
-
- if(!title||!file){
-  status.textContent="Please enter a title and select a video.";
-  return;
- }
-
- const allowedTypes=["video/mp4","video/webm","video/ogg"];
- if(!allowedTypes.includes(file.type)){
-  status.textContent="Only MP4, WebM and OGG videos are supported.";
-  return;
- }
-
- const {data:sessionData}=await cloudClient.auth.getSession();
- if(sessionData.session?.user?.email!==ADMIN_EMAIL){
-  status.textContent="Please login with the authorized admin account.";
-  return;
- }
-
- if(file.size>50*1024*1024){
-  status.textContent="Video exceeds 50 MB. Use YouTube for larger training videos.";
-  return;
- }
-
- const extension=file.name.split(".").pop().toLowerCase();
- const filePath=Date.now()+"-"+crypto.randomUUID()+"."+extension;
-
- button.disabled=true;
- progress.style.width="10%";
- status.textContent="Uploading video... Please wait.";
-
- try{
-  const {error:uploadError}=await cloudClient.storage
-   .from(VIDEO_BUCKET)
-   .upload(filePath,file,{cacheControl:"3600",upsert:false,contentType:file.type});
-
-  if(uploadError)throw uploadError;
-
-  progress.style.width="75%";
-
-  const {error:databaseError}=await cloudClient
-   .from("cloudmantra_videos")
-   .insert({title,topic,description,storage_path:filePath});
-
-  if(databaseError){
-   await cloudClient.storage.from(VIDEO_BUCKET).remove([filePath]);
-   throw databaseError;
-  }
-
-  progress.style.width="100%";
-  status.textContent="Video uploaded successfully!";
-  document.getElementById("videoTitle").value="";
-  document.getElementById("videoDescription").value="";
-  document.getElementById("videoFile").value="";
-  await loadCloudVideos();
-
- }catch(error){
-  status.textContent="Upload failed: "+error.message;
- }finally{
-  button.disabled=false;
- }
-}
-
-// DELETE VIDEO
-async function deleteCloudVideo(id,filePath){
- if(!confirm("Are you sure you want to delete this video?"))return;
-
- const {data:sessionData}=await cloudClient.auth.getSession();
- if(sessionData.session?.user?.email!==ADMIN_EMAIL){
-  alert("Authorized admin login required.");
-  return;
- }
-
- if(filePath){
-  const {error:storageError}=await cloudClient.storage.from(VIDEO_BUCKET).remove([filePath]);
-  if(storageError){
-   alert("Storage deletion failed: "+storageError.message);
-   return;
-  }
- }
-
- const {error:databaseError}=await cloudClient
-  .from("cloudmantra_videos")
-  .delete()
-  .eq("id",id);
-
- if(databaseError){
-  alert("Database deletion failed: "+databaseError.message);
-  return;
- }
-
- alert("Video deleted successfully!");
- await loadCloudVideos();
-}
-
-// INITIALIZE
-async function initializeCloudVideos(){
- try{
-  const {data,error}=await cloudClient.auth.getSession();
-  if(error)throw error;
-  updateAdminUI(data.session?.user?.email===ADMIN_EMAIL);
-  await loadCloudVideos();
- }catch(error){
-  document.getElementById("videoMessage").textContent=error.message;
- }
-}
-
-cloudClient.auth.onAuthStateChange((event,session)=>{
- if(event==="SIGNED_IN"||event==="SIGNED_OUT"){
-  updateAdminUI(session?.user?.email===ADMIN_EMAIL);
-  loadCloudVideos();
- }
-});
-
-initializeCloudVideos();
 </script>
 </body>
 </html>
