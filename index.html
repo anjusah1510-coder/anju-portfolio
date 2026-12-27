@@ -18,8 +18,11 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-h
 .logo{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#7655ff,#23b6d9);font:700 20px monospace}
 .links{display:flex;gap:18px;align-items:center;font-size:14px;color:#c3cbe0}
 .links a:hover{color:#a99bff}
+.youtube-nav{color:#ff7777!important;font-weight:750}
+.youtube-nav:hover{color:#ff3030!important}
 button,.btn{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 20px;display:inline-flex;align-items:center;justify-content:center;font-weight:650;color:white;background:linear-gradient(115deg,#7255ef,#5446db)}
 .btn.secondary{background:#151e33;border:1px solid #394561}
+.btn.youtube-btn{background:#e62117;color:white}
 .menu{display:none;width:44px;height:42px;padding:9px 10px;flex-direction:column;justify-content:center;gap:5px;background:#202a41;border:1px solid #394561;border-radius:10px}
 .menu span{display:block;width:22px;height:2px;background:white;border-radius:5px}
 .hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px;padding:90px 0 65px}
@@ -81,6 +84,8 @@ textarea{resize:vertical}
 .video-status{margin-top:15px;color:#8ce6bd}
 .progress-track{height:9px;background:#263047;border-radius:10px;margin-top:12px;overflow:hidden}
 .progress-bar{height:100%;width:0;background:#72dfbd;transition:width .2s}
+.youtube-channel-card{margin-top:25px;padding:25px;border:1px solid #713d48;border-radius:18px;background:linear-gradient(130deg,#29151d,#151a30);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.youtube-channel-card p{margin-top:5px}
 [hidden]{display:none!important}
 
 @media(max-width:850px){
@@ -102,6 +107,7 @@ h1{letter-spacing:-2px}
 .wa-float{right:12px;bottom:12px;font-size:14px;padding:10px 15px}
 footer{padding-bottom:75px}
 .admin-panel{padding:16px}
+.youtube-channel-card{padding:18px}
 }
 </style>
 </head>
@@ -112,7 +118,15 @@ footer{padding-bottom:75px}
 <a class="brand" href="#home"><span class="logo">&gt;_</span>CloudMantra</a>
 <button class="menu" type="button" aria-label="Open navigation menu" aria-controls="site-links" aria-expanded="false"><span></span><span></span><span></span></button>
 <div class="links" id="site-links">
-<a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#training">Training</a><a href="#videos">Video Library</a><a href="#contact">Contact</a>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#experience">Experience</a>
+<a href="#services">Services</a>
+<a href="#training">Training</a>
+<a href="#videos">Video Library</a>
+<a href="https://www.youtube.com/@CloudMantraByAnju" class="youtube-nav" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+<a href="#contact">Contact</a>
 </div>
 </nav>
 </header>
@@ -127,6 +141,7 @@ footer{padding-bottom:75px}
 <div class="actions">
 <a class="btn" href="#training">Explore Training →</a>
 <a class="btn secondary" href="#about">Meet the Mentor</a>
+<a class="btn youtube-btn" href="https://www.youtube.com/@CloudMantraByAnju" target="_blank" rel="noopener noreferrer">▶ Visit My YouTube</a>
 </div>
 </div>
 <div class="portrait">
@@ -156,6 +171,7 @@ footer{padding-bottom:75px}
 <a class="btn wa-inline" href="https://api.whatsapp.com/send?phone=916295246792" target="_blank" rel="noopener noreferrer">WhatsApp Training Enquiry</a>
 <a class="btn secondary" href="https://www.linkedin.com/in/devopsanju/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
 <a class="btn secondary" href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a class="btn youtube-btn" href="https://www.youtube.com/@CloudMantraByAnju" target="_blank" rel="noopener noreferrer">▶ YouTube Channel</a>
 </div>
 </div>
 </div>
@@ -239,6 +255,15 @@ footer{padding-bottom:75px}
 <h2>Learn with Practical Videos</h2>
 <p>Watch topic-wise DevOps, AWS, Azure, Docker, Kubernetes and CI/CD tutorials.</p>
 
+<div class="youtube-channel-card">
+<div>
+<div class="eyebrow">Official YouTube Channel</div>
+<h3>CloudMantra by Anju Kumari</h3>
+<p>Subscribe and explore more DevOps and Cloud tutorials on YouTube.</p>
+</div>
+<a class="btn youtube-btn" href="https://www.youtube.com/@CloudMantraByAnju" target="_blank" rel="noopener noreferrer">▶ Visit YouTube Channel ↗</a>
+</div>
+
 <div class="video-grid" id="videoGrid">
 <div class="video-card">
 <div class="video-wrapper">
@@ -254,7 +279,7 @@ allowfullscreen>
 <span class="topic-label">DevOps Training</span>
 <h3>CloudMantra Demo</h3>
 <p>Introduction to practical DevOps and Cloud training.</p>
-<a class="btn secondary" href="https://youtu.be/77ySETrLyhQ" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+<a class="btn secondary" href="https://www.youtube.com/@CloudMantraByAnju" target="_blank" rel="noopener noreferrer">Visit YouTube Channel ↗</a>
 </div>
 </div>
 <p id="videoMessage" class="small"></p>
@@ -305,6 +330,7 @@ allowfullscreen>
 <a class="btn secondary" href="mailto:anjukumari3937@gmail.com">Email Mentor</a>
 <a class="btn secondary" href="https://www.linkedin.com/in/devopsanju/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
 <a class="btn secondary" href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a class="btn youtube-btn" href="https://www.youtube.com/@CloudMantraByAnju" target="_blank" rel="noopener noreferrer">▶ YouTube Channel ↗</a>
 </div>
 <p class="small" style="margin-top:14px">anjukumari3937@gmail.com</p>
 </section>
@@ -336,6 +362,7 @@ const SUPABASE_URL="https://lyeamqwbcblcqgrglrjm.supabase.co";
 const SUPABASE_KEY="sb_publishable_pNznKutSE0Vi112DHELpiA_C8hAI4SM";
 const VIDEO_BUCKET="cloudmantra-videos";
 const ADMIN_EMAIL="anjukumari3937@gmail.com";
+const YOUTUBE_CHANNEL="https://www.youtube.com/@CloudMantraByAnju";
 const cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 // WHATSAPP
@@ -385,66 +412,21 @@ document.querySelectorAll(".links a").forEach(a=>{
 async function loadCloudVideos(){
  const grid=document.getElementById("videoGrid");
  const message=document.getElementById("videoMessage");
-
- // Keep the fixed YouTube demo video visible.
- const demoCard=grid.querySelector('[data-featured="cloudmantra-demo"]');
  grid.replaceChildren();
-
- if(demoCard){
-  grid.append(demoCard);
- }else{
-  const card=document.createElement("div");
-  card.className="video-card";
-  card.dataset.featured="cloudmantra-demo";
-
-  const wrapper=document.createElement("div");
-  wrapper.className="video-wrapper";
-
-  const iframe=document.createElement("iframe");
-  iframe.src="https://www.youtube-nocookie.com/embed/77ySETrLyhQ";
-  iframe.title="CloudMantra Demo";
-  iframe.loading="lazy";
-  iframe.allowFullscreen=true;
-  iframe.referrerPolicy="strict-origin-when-cross-origin";
-  iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-
-  wrapper.append(iframe);
-
-  const topic=document.createElement("span");
-  topic.className="topic-label";
-  topic.textContent="DevOps Training";
-
-  const heading=document.createElement("h3");
-  heading.textContent="CloudMantra Demo";
-
-  const description=document.createElement("p");
-  description.textContent="Introduction to practical DevOps and Cloud training.";
-
-  const youtubeLink=document.createElement("a");
-  youtubeLink.className="btn secondary";
-  youtubeLink.href="https://youtu.be/77ySETrLyhQ";
-  youtubeLink.target="_blank";
-  youtubeLink.rel="noopener noreferrer";
-  youtubeLink.textContent="Watch on YouTube ↗";
-
-  card.append(wrapper,topic,heading,description,youtubeLink);
-  grid.append(card);
- }
-
- message.textContent="";
 
  const {data,error}=await cloudClient
   .from("cloudmantra_videos")
   .select("*")
   .order("created_at",{ascending:false});
 
+ const {data:authData}=await cloudClient.auth.getSession();
+ const isAdmin=authData.session?.user?.email===ADMIN_EMAIL;
+
  if(error){
   message.textContent="Additional uploaded videos could not be loaded: "+error.message;
   return;
  }
-
- const {data:authData}=await cloudClient.auth.getSession();
- const isAdmin=authData.session?.user?.email===ADMIN_EMAIL;
+ message.textContent="";
 
  (data||[]).forEach(video=>{
   const card=document.createElement("div");
@@ -453,7 +435,6 @@ async function loadCloudVideos(){
   if(video.youtube_url){
    const wrapper=document.createElement("div");
    wrapper.className="video-wrapper";
-
    const iframe=document.createElement("iframe");
    iframe.src=video.youtube_url;
    iframe.title=video.title||"CloudMantra training video";
