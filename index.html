@@ -203,8 +203,8 @@ aria-expanded="false">
 <p>AWS & Azure infrastructure, automation, Kubernetes, release engineering and structured learning.</p>
 <div class="contactlinks">
 <a class="btn wa-inline" href="https://api.whatsapp.com/send?phone=916295246792&text=Hi%20Anju%2C%20I%20am%20interested%20in%20CloudMantra%20DevOps%20training." target="_blank" rel="noopener noreferrer">WhatsApp Training Enquiry</a>
-<a class="btn secondary" href="https://www.linkedin.com/in/devopsanju/" target="_blank" rel="noopener">LinkedIn ↗</a>
-<a class="btn secondary" href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener">GitHub ↗</a>
+<a class="btn secondary" href="https://www.linkedin.com/in/devopsanju/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+<a class="btn secondary" href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 </div>
 </div>
 </div>
@@ -257,7 +257,7 @@ aria-expanded="false">
 </div>
 </div>
 
-<a href="https://www.linkedin.com/company/107868955/" target="_blank" rel="noopener" class="muted">View company on LinkedIn ↗</a>
+<a href="https://www.linkedin.com/company/107868955/" target="_blank" rel="noopener noreferrer" class="muted">View company on LinkedIn ↗</a>
 </section>
 
 <!-- SERVICES -->
@@ -350,8 +350,8 @@ aria-expanded="false">
 <a class="btn wa-inline" href="https://api.whatsapp.com/send?phone=916295246792&text=Hi%20Anju%2C%20I%20am%20interested%20in%20CloudMantra%20DevOps%20training." target="_blank" rel="noopener noreferrer">WhatsApp Training Enquiry</a>
 <button onclick="enquire('General Enquiry')">Send an Enquiry</button>
 <a class="btn secondary" href="mailto:anjukumari3937@gmail.com">Email Mentor</a>
-<a class="btn secondary" href="https://www.linkedin.com/in/devopsanju/" target="_blank" rel="noopener">LinkedIn ↗</a>
-<a class="btn secondary" href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener">GitHub ↗</a>
+<a class="btn secondary" href="https://www.linkedin.com/in/devopsanju/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+<a class="btn secondary" href="https://github.com/anjusah1510-coder" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 </div>
 
 <p class="small" style="margin-top:14px">anjukumari3937@gmail.com</p>
@@ -360,7 +360,13 @@ aria-expanded="false">
 </main>
 
 <!-- Floating WhatsApp -->
-<a class="wa-float" href="https://api.whatsapp.com/send?phone=916295246792&text=Hi%20Anju%2C%20I%20am%20interested%20in%20CloudMantra%20DevOps%20training." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">WhatsApp · Chat</a>
+<a class="wa-float"
+href="https://api.whatsapp.com/send?phone=916295246792&text=Hi%20Anju%2C%20I%20am%20interested%20in%20CloudMantra%20DevOps%20training."
+target="_blank"
+rel="noopener noreferrer"
+aria-label="Chat on WhatsApp">
+WhatsApp · Chat
+</a>
 
 <footer>© 2026 CloudMantra · Anju Kumari · Learn. Build. Deploy.</footer>
 
@@ -387,6 +393,25 @@ aria-expanded="false">
 </dialog>
 
 <script>
+// Common WhatsApp settings
+const WHATSAPP_NUMBER = '916295246792';
+const WHATSAPP_MESSAGE = 'Hi Anju, I am interested in CloudMantra DevOps training.';
+
+function getWhatsAppLink() {
+ return 'https://api.whatsapp.com/send?phone=' +
+  WHATSAPP_NUMBER +
+  '&text=' +
+  encodeURIComponent(WHATSAPP_MESSAGE);
+}
+
+// Make every WhatsApp link use the same working destination
+document.querySelectorAll('.wa-inline, .wa-float').forEach(link => {
+ link.href = getWhatsAppLink();
+ link.target = '_blank';
+ link.rel = 'noopener noreferrer';
+});
+
+// Enquiry dialog
 const dialog = document.getElementById('enquiry');
 
 function enquire(topic) {
@@ -398,19 +423,19 @@ function enquire(topic) {
 document.getElementById('enquiryForm').addEventListener('submit', e => {
  e.preventDefault();
 
- let d = new FormData(e.target);
- let subject = 'CloudMantra: ' + d.get('topic');
+ const d = new FormData(e.target);
+ const subject = 'CloudMantra: ' + d.get('topic');
 
- let body =
- 'Name: ' + d.get('name') +
- '\nEmail: ' + d.get('email') +
- '\nInterest: ' + d.get('topic') +
- '\n\n' + d.get('message');
+ const body =
+  'Name: ' + d.get('name') +
+  '\nEmail: ' + d.get('email') +
+  '\nInterest: ' + d.get('topic') +
+  '\n\n' + d.get('message');
 
  location.href =
- 'mailto:anjukumari3937@gmail.com?subject=' +
- encodeURIComponent(subject) +
- '&body=' + encodeURIComponent(body);
+  'mailto:anjukumari3937@gmail.com?subject=' +
+  encodeURIComponent(subject) +
+  '&body=' + encodeURIComponent(body);
 });
 
 // Mobile hamburger menu
